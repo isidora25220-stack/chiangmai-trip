@@ -15,14 +15,30 @@
   --ink:#1F3D2B; --paper:#FFFFFF;
   --primary:#2E9E5B; --soft:#E8F6EC; --badge:#BFE8CB; --accent:#D6F2A8; --leaf:#8FD3A4;
 }
-body.theme-mint{ --primary:#43C18A; --soft:#EAFBF3; --badge:#C6F0DD; --accent:#E4F7B8; --leaf:#9FE3C4; }
+body.theme-mint{
+  --ink:#1F3D2B; --paper:#FFFFFF;
+  --primary:#43C18A; --soft:#EAFBF3; --badge:#C6F0DD; --accent:#E4F7B8; --leaf:#9FE3C4;
+}
+/* 1. 芥末黃 #D9B75C、#63b854、#F7F1E6 */
+body.theme-mustard{
+  --ink:#2C2618; --paper:#F7F1E6;
+  --primary:#D9B75C; --soft:#EFE5CE; --badge:#E6D7B3; --accent:#63B854; --leaf:#D9B75C;
+}
+/* 2. 森林橄欖綠 #687451、竹編米 #DCC9A8、#8B6048 */
+body.theme-olive{
+  --ink:#2E2219; --paper:#F5EFE6;
+  --primary:#687451; --soft:#ECE3D3; --badge:#DCC9A8; --accent:#8B6048; --leaf:#687451;
+}
+body.theme-olive .btn.acc,
+body.theme-olive .tag{ color:#FFFFFF; }
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:var(--paper); color:var(--ink);
   font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
   overflow-x:hidden;
-  background-image:radial-gradient(#D5EEDC 1px,transparent 1px),radial-gradient(#ECF7EF 1px,#FFFFFF 1px);
+  background-image:radial-gradient(rgba(31,61,43,.12) 1px,transparent 1px),radial-gradient(rgba(31,61,43,.06) 1px,var(--paper) 1px);
   background-size:28px 28px; background-position:0 0,14px 14px;
 }
 button,input,select,textarea{font-family:inherit;color:inherit}
@@ -50,7 +66,7 @@ a{color:inherit}
 .hidden{display:none!important}
 
 /* header */
-header{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+header{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
 .logo{width:46px;height:46px;border-radius:16px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
 h1{font-size:19px;margin:0;font-weight:900;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clock{padding:6px 9px}
@@ -59,8 +75,10 @@ h1{font-size:19px;margin:0;font-weight:900;letter-spacing:.5px;white-space:nowra
 .cd{background:var(--primary);color:#fff;padding:6px 9px}
 .cd .num{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
 
-/* day tabs */
-.days{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 10px}
+/* day tabs + 左右滑動按鈕 */
+.days-wrap{display:flex;align-items:center;gap:6px;padding:12px 0 8px}
+.day-nav{flex-shrink:0;width:32px;height:54px;padding:0;font-size:18px;border-radius:14px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;flex:1;scroll-behavior:smooth}
 .day{flex-shrink:0;width:62px;padding:7px 0;text-align:center;cursor:pointer}
 .day .d1{font-size:10px;font-weight:900;opacity:.7}
 .day .d2{font-size:16px;font-weight:900}
@@ -81,7 +99,7 @@ h1{font-size:19px;margin:0;font-weight:900;letter-spacing:.5px;white-space:nowra
 .ev .ico{width:38px;height:38px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--soft);flex-shrink:0}
 .ev .star{position:absolute;right:10px;top:8px;font-size:16px}
 .tag{font-size:10px;font-weight:900;border:2px solid var(--ink);border-radius:8px;padding:0 6px;background:var(--accent)}
-.tag.warn{background:#FFE9A8}
+.tag.warn{background:#FFE9A8;color:var(--ink)}
 
 /* bottom nav (5 tabs) */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
@@ -148,6 +166,13 @@ main{position:relative;z-index:2}
    預設資料（所有項目皆可在網頁內自由新增、修改、刪除並自動儲存）
    ========================================================= */
 function gmap(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+var THEMES = [
+  {id:"forest", cls:"", name:"清邁森林綠"},
+  {id:"mint", cls:"theme-mint", name:"薄荷抹茶"},
+  {id:"mustard", cls:"theme-mustard", name:"芥末黃暖米"},
+  {id:"olive", cls:"theme-olive", name:"森林橄欖綠＆竹編米"}
+];
 
 var DEFAULT_TRIP = {
   title: "清邁🌿九日慢遊",
@@ -341,31 +366,24 @@ var DEFAULT_LINKS = [
   {n:"清邁景點推薦",u:"https://chiangmaijourney.com/places-to-visit-in-chiang-mai/"}
 ];
 
-/* 實用韓文手指會話卡（含發音與羅馬拼音） */
-var KO_PHRASES = [
-  {cat:"basic", zh:"你好 / 謝謝", foreign:"안녕하세요 / 감사합니다", rom:"An-nyeong-ha-se-yo / Gam-sa-ham-ni-da", lang:"ko-KR"},
-  {cat:"basic", zh:"不好意思（借過 / 叫店員）", foreign:"저기요 / 잠시만요", rom:"Jeo-gi-yo / Jam-si-man-yo", lang:"ko-KR"},
-  {cat:"basic", zh:"請給我這個", foreign:"이거 주세요", rom:"I-geo ju-se-yo", lang:"ko-KR"},
-  {cat:"food", zh:"請給我菜單", foreign:"메뉴판 주세요", rom:"Me-nyu-pan ju-se-yo", lang:"ko-KR"},
-  {cat:"food", zh:"請不要放香菜 / 不要太辣", foreign:"고수 빼주세요 / 덜 맵게 해주세요", rom:"Go-su ppae-ju-se-yo / Deol maep-ge hae-ju-se-yo", lang:"ko-KR"},
-  {cat:"food", zh:"我們有 4 位", foreign:"네 명이에요", rom:"Ne myeong-i-e-yo", lang:"ko-KR"},
-  {cat:"food", zh:"請幫我們結帳（分開結帳）", foreign:"계산해 주세요 (따로 계산해 주세요)", rom:"Gye-san-hae ju-se-yo (Tta-ro gye-san-hae ju-se-yo)", lang:"ko-KR"},
-  {cat:"shop", zh:"這個多少錢？", foreign:"이거 얼마예요?", rom:"I-geo eol-ma-ye-yo?", lang:"ko-KR"},
-  {cat:"shop", zh:"可以算便宜一點嗎？", foreign:"좀 깎아 주세요", rom:"Jom kka-kka ju-se-yo", lang:"ko-KR"},
-  {cat:"shop", zh:"可以退稅嗎？請給我收據", foreign:"택스 리펀 되나요? 영수증 주세요", rom:"Taek-seu ri-peon doe-na-yo? Yeong-su-jeung ju-se-yo", lang:"ko-KR"},
-  {cat:"help", zh:"請問廁所在哪裡？", foreign:"화장실이 어디예요?", rom:"Hwa-jang-sil-i eo-di-ye-yo?", lang:"ko-KR"},
-  {cat:"help", zh:"請載我去這個地址", foreign:"이 주소로 가 주세요", rom:"I ju-so-ro ga ju-se-yo", lang:"ko-KR"},
-  {cat:"help", zh:"請幫幫我！我需要去醫院 / 藥局", foreign:"도와주세요! 병원 / 약국에 가야 해요", rom:"Do-wa-ju-se-yo! Byeong-won / Yak-guk-e ga-ya hae-yo", lang:"ko-KR"}
-];
+var PHRASE_CATS = {basic:"基本禮貌", food:"餐廳點餐", shop:"購物按摩", help:"廁所/藥局/緊急"};
 
-/* 當地泰文緊急會話卡 */
-var TH_PHRASES = [
-  {cat:"help", zh:"請問廁所在哪裡？（公廁詢問）", foreign:"ห้องน้ำอยู่ที่ไหนครับ / คะ", rom:"Hong-nam yoo tee nai khrap / kha", lang:"th-TH"},
-  {cat:"help", zh:"請問藥局在哪裡？", foreign:"ร้านขายยาอยู่ที่ไหนครับ / คะ", rom:"Ran khai ya yoo tee nai khrap / kha", lang:"th-TH"},
-  {cat:"food", zh:"不要香菜 / 不要辣", foreign:"ไม่ใส่ผักชี / ไม่เผ็ด", rom:"Mai sai phak chi / Mai phet", lang:"th-TH"},
-  {cat:"shop", zh:"多少錢？可以便宜一點嗎？", foreign:"เท่าไหร่ครับ / คะ ลดได้ไหม", rom:"Thao rai khrap / kha? Lot dai mai?", lang:"th-TH"},
-  {cat:"help", zh:"請載我去飯店（清邁達利飯店）", foreign:"ไปส่งที่ โรงแรมดาร์เลย์ เชียงใหม่", rom:"Pai song tee Darley Hotel Chiangmai", lang:"th-TH"},
-  {cat:"help", zh:"請幫幫我！叫救護車 / 警察", foreign:"ช่วยด้วย! เรียกรถพยาบาล / ตำรวจ", rom:"Chuay duay! Riak rot phayaban / Tamruat", lang:"th-TH"}
+/* 預設泰國當地實用手指會話卡（支援自由新增、編輯、刪除） */
+var DEFAULT_PHRASES = [
+  {id:"p1", cat:"basic", zh:"你好 / 謝謝", foreign:"สวัสดีครับ (คะ) / ขอบคุณครับ (คะ)", rom:"Sa-wat-dee khrap (kha) / Khop-khun khrap (kha)", lang:"th-TH"},
+  {id:"p2", cat:"basic", zh:"不好意思 / 對不起", foreign:"ขอโทษครับ / คะ", rom:"Kho-thot khrap / kha", lang:"th-TH"},
+  {id:"p3", cat:"basic", zh:"沒關係", foreign:"ไม่เป็นไรครับ / คะ", rom:"Mai pen rai khrap / kha", lang:"th-TH"},
+  {id:"p4", cat:"food", zh:"請給我菜單", foreign:"ขอเมนูหน่อยครับ / คะ", rom:"Kho me-nu noi khrap / kha", lang:"th-TH"},
+  {id:"p5", cat:"food", zh:"不要香菜 / 不要辣", foreign:"ไม่ใส่ผักชี / ไม่เผ็ด", rom:"Mai sai phak chi / Mai phet", lang:"th-TH"},
+  {id:"p6", cat:"food", zh:"微辣就好 / 非常好吃", foreign:"เผ็ดน้อย / อร่อยมาก", rom:"Phet noi / A-roi mak", lang:"th-TH"},
+  {id:"p7", cat:"food", zh:"買單（結帳）", foreign:"เก็บเงินด้วยครับ / คะ", rom:"Kep ngoen duay khrap / kha", lang:"th-TH"},
+  {id:"p8", cat:"shop", zh:"這個多少錢？", foreign:"อันนี้ราคาเท่าไหร่ครับ / คะ", rom:"An nee ra-kha thao rai khrap / kha", lang:"th-TH"},
+  {id:"p9", cat:"shop", zh:"可以算便宜一點嗎？", foreign:"ลดหน่อยได้ไหมครับ / คะ", rom:"Lot noi dai mai khrap / kha", lang:"th-TH"},
+  {id:"p10", cat:"shop", zh:"按摩力道輕一點 / 重一點", foreign:"เบาๆ หน่อย / หนักๆ หน่อย", rom:"Bao bao noi / Nak nak noi", lang:"th-TH"},
+  {id:"p11", cat:"help", zh:"請問廁所在哪裡？（公廁詢問）", foreign:"ห้องน้ำอยู่ที่ไหนครับ / คะ", rom:"Hong-nam yoo tee nai khrap / kha", lang:"th-TH"},
+  {id:"p12", cat:"help", zh:"請問藥局在哪裡？", foreign:"ร้านขายยาอยู่ที่ไหนครับ / คะ", rom:"Ran khai ya yoo tee nai khrap / kha", lang:"th-TH"},
+  {id:"p13", cat:"help", zh:"請載我去飯店（清邁達利飯店）", foreign:"ไปส่งที่ โรงแรมดาร์เลย์ เชียงใหม่", rom:"Pai song tee Darley Hotel Chiangmai", lang:"th-TH"},
+  {id:"p14", cat:"help", zh:"請幫幫我！叫救護車 / 警察", foreign:"ช่วยด้วย! เรียกรถพยาบาล / ตำรวจ", rom:"Chuay duay! Riak rot phayaban / Tamruat", lang:"th-TH"}
 ];
 
 var EMERGENCY_DATA = [
@@ -381,9 +399,9 @@ var EMERGENCY_DATA = [
 var EXP_CAT = {food:"🍜 餐飲",transport:"🚐 交通",ticket:"🎟️ 門票",shop:"🛍️ 購物",massage:"💆 按摩",other:"📦 其他"};
 
 /* =========================================================
-   狀態與儲存（支援全站自由編輯與 JSON 匯出匯入）
+   狀態與儲存
    ========================================================= */
-var KEY = "chiangmai_2027_v2_";
+var KEY = "chiangmai_2027_v4_";
 var mem = {};
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function load(k,fb){ try{var v=localStorage.getItem(KEY+k); return v?JSON.parse(v):clone(fb);}catch(e){ return mem[k]!==undefined?mem[k]:clone(fb); } }
@@ -404,22 +422,22 @@ var S = {
   presplit: load("presplit",DEFAULT_PRESPLIT),
   qa: load("qa",DEFAULT_QA),
   links: load("links",DEFAULT_LINKS),
+  phrases: load("phrases",DEFAULT_PHRASES),
   exp: load("exp",[]),
   rate: load("rate","1.00"),
-  // UI 狀態
-  sel:null, // {d, i}
+  sel:null,
   editDayModal:false,
   editTripModal:false,
-  editInfoModal:null, // 'hotel' | 'flights' | 'bookings' | 'presplit' | 'links'
+  editInfoModal:null,
+  editPhraseModal:null, // null | {mode:'new'|'edit', id, cat, zh, foreign, rom}
   ebook:false,
   calc:null,
   expPayer:"君君",
   expWho:["君君","凱凱","鈺屏","湘婷"],
-  phraseLang:"ko", // 'ko' | 'th'
   phraseCat:"all",
-  bigCard:null, // {zh, foreign, rom}
+  bigCard:null,
   trText:"",
-  trTarget:"ko",
+  trDir:"zh2th",
   trResult:""
 };
 S.day = autoDay();
@@ -475,25 +493,21 @@ function speakText(text, lang){
     if(!("speechSynthesis" in window)){ toast("⚠️ 此瀏覽器不支援語音朗讀"); return; }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = lang || "ko-KR";
+    u.lang = lang || "th-TH";
     u.rate = 0.9;
     window.speechSynthesis.speak(u);
     toast("🔊 正在朗讀…");
   }catch(e){ toast("⚠️ 語音播放失敗"); }
 }
 
-/* 免費即時翻譯（呼叫公開 MyMemory API，無網路時提示使用外部跳轉） */
+/* 繁體中文 ↔ 泰文 雙向即時翻譯 */
 function runTranslate(){
   var txt = (document.getElementById("trInput") ? document.getElementById("trInput").value : S.trText).trim();
   S.trText = txt;
   if(!txt){ toast("⚠️ 請先輸入要翻譯的文字"); return; }
-  var target = S.trTarget; // 'ko' | 'th' | 'en' | 'zh-TW'
-  var source = (target === "zh-TW") ? "ko" : "zh-TW";
-  // 若使用者輸入純英文或韓文想翻中文，簡單偵測
-  if(/[가-힣]/.test(txt)) source = "ko";
-  else if(/[\u0E00-\u0E7F]/.test(txt)) source = "th";
-  else if(/^[a-zA-Z0-9\s.,?!'"-]+$/.test(txt)) source = "en";
-  if(source === target) target = (source === "zh-TW") ? "ko" : "zh-TW";
+  if(/[\u0E00-\u0E7F]/.test(txt)) S.trDir = "th2zh";
+  var source = (S.trDir === "th2zh") ? "th" : "zh-TW";
+  var target = (S.trDir === "th2zh") ? "zh-TW" : "th";
 
   S.trResult = "⏳ 翻譯中…";
   render();
@@ -506,16 +520,27 @@ function runTranslate(){
     }
     render();
   }).catch(function(){
-    S.trResult = "⚠️ 目前可能處於離線狀態，請使用下方實用會話卡或連線後使用 Google 翻譯";
+    S.trResult = "⚠️ 目前處於離線狀態，請使用下方泰文手指會話卡，或連線後點 Google 翻譯";
     render();
   });
+}
+
+function centerDayTab(){
+  var box = document.getElementById("daysScroller");
+  if(!box) return;
+  var active = box.querySelector(".day.on");
+  if(active){
+    var left = active.offsetLeft - (box.clientWidth / 2) + (active.clientWidth / 2);
+    box.scrollTo({left: Math.max(0, left), behavior: "smooth"});
+  }
 }
 
 /* =========================================================
    畫面渲染
    ========================================================= */
 function render(){
-  document.body.className = S.theme==="mint"?"theme-mint":"";
+  var thObj = THEMES.filter(function(x){return x.id===S.theme;})[0] || THEMES[0];
+  document.body.className = thObj.cls;
   var app=document.getElementById("app");
   if(S.ebook){ app.innerHTML=ebookHTML(); return; }
   var bodyHTML = "";
@@ -533,8 +558,10 @@ function render(){
     (S.editDayModal ? modalDayHTML() : "") +
     (S.editTripModal ? modalTripHTML() : "") +
     (S.editInfoModal ? modalInfoHTML() : "") +
+    (S.editPhraseModal ? modalPhraseHTML() : "") +
     (S.bigCard ? bigCardHTML() : "");
   tick();
+  setTimeout(centerDayTab, 10);
 }
 
 function headerHTML(){
@@ -566,13 +593,17 @@ function navHTML(){
     return '<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join("")+'</div></nav>';
 }
 
-/* 1. 行程頁（全可自由新增、編輯、排序、刪除） */
+/* 1. 行程頁（D1-D9 含左右按鈕滑動與切換） */
 function itineraryHTML(){
   if(S.day >= S.days.length) S.day = Math.max(0, S.days.length - 1);
   var day = S.days[S.day];
-  var h='<div class="days no-sb">'+S.days.map(function(d,i){
-    return '<div class="card-sm day tap '+(i===S.day?"on":"")+'" data-day="'+i+'"><div class="d1">D'+(i+1)+'</div><div class="d2">'+esc(d.d)+'</div><div class="d3">'+esc(d.wk)+'</div></div>';
-  }).join("")+'<div class="card-sm day tap" style="background:var(--accent)" data-act="addDay"><div class="d1">新增</div><div class="d2">＋</div><div class="d3">天數</div></div></div>';
+  var h='<div class="days-wrap">'+
+    '<button class="btn day-nav" data-act="dayStep" data-dir="-1" aria-label="上一天" title="往左切換天數">‹</button>'+
+    '<div class="days no-sb" id="daysScroller">'+S.days.map(function(d,i){
+      return '<div class="card-sm day tap '+(i===S.day?"on":"")+'" data-day="'+i+'"><div class="d1">D'+(i+1)+'</div><div class="d2">'+esc(d.d)+'</div><div class="d3">'+esc(d.wk)+'</div></div>';
+    }).join("")+'<div class="card-sm day tap" style="background:var(--accent)" data-act="addDay"><div class="d1">新增</div><div class="d2">＋</div><div class="d3">天數</div></div></div>'+
+    '<button class="btn day-nav" data-act="dayStep" data-dir="1" aria-label="下一天" title="往右切換天數">›</button>'+
+  '</div>';
 
   h+='<div class="card pop" style="padding:14px;background:var(--soft)">'+
      '<div class="row between" style="align-items:flex-start;gap:10px">'+
@@ -608,12 +639,15 @@ function itineraryHTML(){
   return h+'</div>';
 }
 
-/* 2. 實用工具頁：即時翻譯、韓文/泰文手指會話卡、公廁與藥局定位、緊急電話與大使館 */
+/* 2. 實用工具頁：緊急電話、公廁藥局、繁中↔泰文雙向翻譯、可自由新增編輯刪除的泰文手指會話卡 */
 function toolsHTML(){
-  var langMap = {ko:"韓文 한국어", th:"泰文 ภาษาไทย", en:"英文 English", "zh-TW":"繁體中文"};
+  var isZh2Th = S.trDir === "zh2th";
+  var sl = isZh2Th ? "zh-TW" : "th";
+  var tl = isZh2Th ? "th" : "zh-TW";
+  var canSaveTr = S.trResult && S.trResult.indexOf("⏳")!==0 && S.trResult.indexOf("⚠️")!==0;
   var h = '';
 
-  /* 緊急電話與大使館（置頂最醒目） */
+  /* 緊急電話與大使館 */
   h += '<div class="sec-title">🚨 突發狀況：緊急電話＆大使館</div>';
   h += '<div class="card" style="padding:14px;background:#FFF4F4">';
   h += '<div class="b" style="font-size:13px;color:#B42318">點擊電話號碼即可直接撥打（泰國當地緊急求助）</div>';
@@ -639,50 +673,59 @@ function toolsHTML(){
        '<button class="btn pri sm" style="width:100%" data-act="findNear" data-q="pharmacy">📍 搜尋附近藥局</button></div>';
   h += '</div>';
 
-  /* 即時語言翻譯 */
-  h += '<div class="sec-title">🌐 即時語言翻譯</div>';
+  /* 繁體中文 ↔ 泰文 雙向即時語言翻譯 */
+  h += '<div class="sec-title">🌐 繁中 ↔ 泰文雙向即時翻譯</div>';
   h += '<div class="card" style="padding:14px">';
-  h += '<div class="row between"><span class="b" style="font-size:13px">目標語言：</span>'+
-       '<select class="input" id="trTargetSel" style="width:auto;padding:5px 10px;font-size:13px">'+
-       Object.keys(langMap).map(function(k){ return '<option value="'+k+'"'+(S.trTarget===k?' selected':'')+'>'+langMap[k]+'</option>'; }).join("")+
-       '</select></div>';
-  h += '<textarea class="input mt8" id="trInput" rows="2" placeholder="輸入中文、韓文、泰文或英文…">'+esc(S.trText)+'</textarea>';
+  h += '<div class="row between" style="gap:6px">'+
+       '<button class="btn sm '+(isZh2Th?'pri':'')+'" style="flex:1" data-act="setTrDir" data-dir="zh2th">🇹🇼 繁體中文 → 🇹🇭 泰文</button>'+
+       '<button class="btn sm '+(!isZh2Th?'pri':'')+'" style="flex:1" data-act="setTrDir" data-dir="th2zh">🇹🇭 泰文 → 🇹🇼 繁體中文</button>'+
+       '</div>';
+  h += '<textarea class="input mt8" id="trInput" rows="2" placeholder="'+(isZh2Th?'輸入繁體中文（例如：請問這個多少錢？不要辣）':'輸入或貼上泰文（例如：ห้องน้ำอยู่ที่ไหน）')+'">'+esc(S.trText)+'</textarea>';
   h += '<div class="row mt8" style="flex-wrap:wrap">'+
        '<button class="btn pri" style="flex:1" data-act="doTranslate">✨ 立即翻譯</button>'+
-       '<a class="btn acc" href="https://translate.google.com/?sl=zh-TW&tl='+encodeURIComponent(S.trTarget)+'&text='+encodeURIComponent(S.trText)+'" target="_blank" rel="noopener">開啟 Google 翻譯 ↗</a>'+
+       '<button class="btn sm" data-act="clearTr">清除</button>'+
+       '<a class="btn acc sm" href="https://translate.google.com/?sl='+sl+'&tl='+tl+'&text='+encodeURIComponent(S.trText)+'" target="_blank" rel="noopener">Google 翻譯 ↗</a>'+
        '</div>';
   if(S.trResult){
-    var spLang = S.trTarget==="ko"?"ko-KR":S.trTarget==="th"?"th-TH":S.trTarget==="en"?"en-US":"zh-TW";
+    var spLang = isZh2Th ? "th-TH" : "zh-TW";
     h += '<div class="card-sm mt12" style="padding:12px;background:var(--soft)">'+
-         '<div class="b" style="font-size:16px;line-height:1.5">'+esc(S.trResult)+'</div>'+
-         '<div class="row mt8"><button class="btn sm" data-act="speakStr" data-txt="'+esc(S.trResult)+'" data-lang="'+spLang+'">🔊 語音朗讀</button>'+
-         '<button class="btn sm" data-act="bigStr" data-zh="'+esc(S.trText)+'" data-fg="'+esc(S.trResult)+'">📺 大字給對方看</button></div></div>';
+         '<div class="muted" style="font-size:11px">'+(isZh2Th?'🇹🇭 泰文翻譯結果：':'🇹🇼 繁體中文翻譯結果：')+'</div>'+
+         '<div class="b" style="font-size:18px;line-height:1.5;margin-top:4px">'+esc(S.trResult)+'</div>'+
+         '<div class="row mt8" style="flex-wrap:wrap">'+
+          '<button class="btn sm" data-act="speakStr" data-txt="'+esc(S.trResult)+'" data-lang="'+spLang+'">🔊 語音朗讀</button>'+
+          '<button class="btn sm" data-act="bigStr" data-zh="'+esc(S.trText)+'" data-fg="'+esc(S.trResult)+'">📺 大字給對方看</button>'+
+          (canSaveTr ? '<button class="btn sm acc" data-act="saveTrToPhrase">⭐ 收藏到會話卡</button>' : '')+
+         '</div></div>';
   }
   h += '</div>';
 
-  /* 實用韓文（＋泰文）手指會話卡 */
-  h += '<div class="sec-title">👆 實用手指會話卡（離線可用）</div>';
-  h += '<div class="row" style="gap:6px;margin-bottom:8px">'+
-       '<button class="chip '+(S.phraseLang==="ko"?"on":"")+'" data-phlang="ko">🇰🇷 實用韓文會話卡</button>'+
-       '<button class="chip '+(S.phraseLang==="th"?"on":"")+'" data-phlang="th">🇹🇭 泰國當地會話卡</button>'+
-       '</div>';
-  if(S.phraseLang==="ko"){
-    var cats=[["all","全部"],["basic","基本禮貌"],["food","餐廳點餐"],["shop","購物殺價"],["help","問路/緊急"]];
-    h += '<div class="filters no-sb">'+cats.map(function(c){
-      return '<div class="chip '+(S.phraseCat===c[0]?"on":"")+'" data-phcat="'+c[0]+'">'+c[1]+'</div>';
-    }).join("")+'</div>';
+  /* 實用手指會話卡（離線可用，支援自由新增、編輯、刪除） */
+  h += '<div class="sec-title"><span>👆 實用泰文手指會話卡</span><button class="btn sm acc" data-act="newPhrase">＋ 新增句型</button></div>';
+  var cats=[["all","全部"],["basic","基本禮貌"],["food","餐廳點餐"],["shop","購物按摩"],["help","廁所/藥局/緊急"]];
+  h += '<div class="filters no-sb">'+cats.map(function(c){
+    return '<div class="chip '+(S.phraseCat===c[0]?"on":"")+'" data-phcat="'+c[0]+'">'+c[1]+'</div>';
+  }).join("")+'</div>';
+  var plist = S.phrases.filter(function(p){ return S.phraseCat==="all" || p.cat===S.phraseCat; });
+  if(!plist.length){
+    h += '<div class="card-sm" style="padding:16px;text-align:center;font-size:13px">這個分類目前沒有句型，點右上角「＋ 新增句型」建立吧！</div>';
   }
-  var plist = (S.phraseLang==="ko") ? KO_PHRASES.filter(function(p){ return S.phraseCat==="all" || p.cat===S.phraseCat; }) : TH_PHRASES;
   plist.forEach(function(p){
     h += '<div class="card-sm phrase-card">'+
-         '<div class="b" style="font-size:13.5px">'+esc(p.zh)+'</div>'+
+         '<div class="row between" style="align-items:flex-start;gap:6px">'+
+          '<div class="b" style="font-size:13.5px;flex:1"><span class="pill" style="margin-right:5px">'+esc(PHRASE_CATS[p.cat]||"常用")+'</span>'+esc(p.zh)+'</div>'+
+          '<div class="row" style="gap:4px;flex-shrink:0">'+
+           '<button class="btn sm" data-editph="'+esc(p.id)+'" title="編輯句型">✏️</button>'+
+           '<button class="btn sm danger" data-delphcard="'+esc(p.id)+'" title="刪除句型">🗑️</button>'+
+          '</div>'+
+         '</div>'+
          '<div class="phrase-big">'+esc(p.foreign)+'</div>'+
-         '<div class="muted" style="font-size:12px">'+esc(p.rom)+'</div>'+
+         (p.rom?'<div class="muted" style="font-size:12px">'+esc(p.rom)+'</div>':'')+
          '<div class="row mt8">'+
-          '<button class="btn sm" data-act="speakStr" data-txt="'+esc(p.foreign)+'" data-lang="'+p.lang+'">🔊 發音</button>'+
-          '<button class="btn sm acc" data-act="bigStr" data-zh="'+esc(p.zh)+'" data-fg="'+esc(p.foreign)+'" data-rom="'+esc(p.rom)+'">📺 大字展示</button>'+
+          '<button class="btn sm" data-act="speakStr" data-txt="'+esc(p.foreign)+'" data-lang="'+(p.lang||"th-TH")+'">🔊 泰語發音</button>'+
+          '<button class="btn sm acc" data-act="bigStr" data-zh="'+esc(p.zh)+'" data-fg="'+esc(p.foreign)+'" data-rom="'+esc(p.rom||"")+'">📺 大字展示</button>'+
          '</div></div>';
   });
+  h += '<div class="row mt8"><button class="btn sm" data-act="resetPhrases">↺ 還原預設泰文會話卡</button></div>';
   return h;
 }
 
@@ -696,18 +739,15 @@ function walletHTML(){
    '<div class="card" style="padding:16px;background:var(--primary);color:#fff"><div class="b" style="font-size:12px;opacity:.9">本次旅行現場總支出</div>'+
    '<div class="b" style="font-size:28px">฿ '+fmt(tThb)+'</div><div class="b" style="font-size:13px">折合台幣約 NT$ '+fmt(tTwd)+'（'+mCount+' 人平均 NT$ '+fmt(Math.round(tTwd/mCount))+'）</div></div>';
 
-  /* 旅伴名單管理（可自由編輯） */
   h+='<div class="card-sm mt12" style="padding:12px"><div class="row between"><span class="b" style="font-size:13px">👥 分帳旅伴名單（'+mCount+' 人）</span>'+
      '<button class="btn sm" data-act="editMembers">✏️ 編輯旅伴</button></div>'+
      '<div class="row mt8" style="flex-wrap:wrap;gap:5px">'+S.members.map(function(m){return '<span class="pill">'+esc(m)+'</span>';}).join("")+'</div></div>';
 
-  /* 匯率計算機 */
   h+='<div class="card mt12" style="padding:14px"><div class="row between"><div class="b">🧮 泰銖計算機</div>'+
    '<label class="row b" style="font-size:12px;gap:4px">匯率 1฿＝NT$<input class="input" id="rateIn" style="width:76px;padding:5px 7px;font-size:13px" inputmode="decimal" value="'+esc(S.rate)+'"></label></div>'+
    '<div class="row mt8"><input class="input" id="calcIn" inputmode="decimal" placeholder="例如 120+80*2"><button class="btn pri" data-act="calc">＝</button></div>'+
    (S.calc!==null?'<div class="mt8 b" style="font-size:14px">฿ '+fmt(S.calc)+' ≈ NT$ '+fmt(Math.round(S.calc*r))+'</div>':'')+'</div>';
 
-  /* 記一筆（支援選擇誰先付、誰要平分） */
   h+='<div class="card mt12" style="padding:14px"><div class="b">✍️ 記一筆（支援自動分帳）</div>'+
    '<input class="input mt8" id="expItem" placeholder="品項（例如：船麵、按摩、Grab）">'+
    '<div class="grid2 mt8"><input class="input" id="expAmt" inputmode="decimal" placeholder="泰銖金額 ฿" value="'+(S.calc!==null?S.calc:"")+'">'+
@@ -722,7 +762,6 @@ function walletHTML(){
    }).join("")+'</div></div>'+
    '<button class="btn pri mt12" style="width:100%" data-act="addexp">＋ 加入帳本並分帳</button></div>';
 
-  /* 自動分帳結算表 */
   if(S.exp.length && S.members.length){
     var net = {}; S.members.forEach(function(m){ net[m] = 0; });
     S.exp.forEach(function(e){
@@ -731,15 +770,13 @@ function walletHTML(){
       if(net[e.payer] !== undefined) net[e.payer] += e.twd;
       who.forEach(function(w){ if(net[w] !== undefined) net[w] -= share; });
     });
-    // 計算最少轉帳路徑
     var debtors=[], creditors=[];
     Object.keys(net).forEach(function(m){
       var v = Math.round(net[m]);
       if(v < -1) debtors.push({m:m, amt:-v});
       else if(v > 1) creditors.push({m:m, amt:v});
     });
-    var transfers = [];
-    var di=0, ci=0;
+    var transfers = [], di=0, ci=0;
     while(di<debtors.length && ci<creditors.length){
       var pay = Math.min(debtors[di].amt, creditors[ci].amt);
       if(pay > 0) transfers.push({from:debtors[di].m, to:creditors[ci].m, amt:pay});
@@ -770,7 +807,7 @@ function walletHTML(){
   return h;
 }
 
-/* 4. 準備頁（可自由新增、編輯、刪除） */
+/* 4. 準備頁 */
 function checkHTML(){
   var done=S.check.filter(function(c){return c.done;}).length, tot=S.check.length, pct=tot?Math.round(done/tot*100):0;
   var h='<div class="sec-title">🎒 清邁行前準備</div>'+
@@ -786,7 +823,7 @@ function checkHTML(){
   return h+'</div><div class="row mt12"><button class="btn" data-act="resetck">↺ 還原預設清單</button></div>';
 }
 
-/* 5. 資訊頁（全項目皆可自由編輯） */
+/* 5. 資訊頁 */
 function infoHTML(){
   var h='<div class="sec-title"><span>✈️ 航班與座位</span><button class="btn sm" data-act="openInfoEdit" data-kind="flights">✏️ 編輯</button></div>'+
    '<div class="grid2">'+S.flights.map(function(fl){
@@ -831,8 +868,25 @@ function infoHTML(){
 }
 
 /* =========================================================
-   彈窗：行程自由編輯 ＋ 筆記相片
+   彈窗
    ========================================================= */
+function modalPhraseHTML(){
+  var p = S.editPhraseModal;
+  var isNew = p.mode === "new";
+  return '<div class="mask" data-act="close"><div class="sheet card">'+
+   '<div class="row between"><span class="pill">'+(isNew?'＋ 新增自訂泰文會話卡':'✏️ 編輯泰文會話卡')+'</span><button class="btn sm" data-act="close">✕</button></div>'+
+   '<div class="mt12"><label class="b" style="font-size:11px">分類</label><select class="input" id="phCatIn">'+
+    Object.keys(PHRASE_CATS).map(function(k){ return '<option value="'+k+'"'+(p.cat===k?' selected':'')+'>'+PHRASE_CATS[k]+'</option>'; }).join("")+
+   '</select></div>'+
+   '<div class="mt8"><label class="b" style="font-size:11px">中文意思</label><input class="input" id="phZhIn" value="'+esc(p.zh)+'" placeholder="例如：請幫我加冰塊"></div>'+
+   '<div class="mt8"><label class="b" style="font-size:11px">泰文內容（供大字展示與語音發音）</label><textarea class="input" id="phFgIn" rows="2" placeholder="輸入泰文…">'+esc(p.foreign)+'</textarea></div>'+
+   '<div class="mt8"><label class="b" style="font-size:11px">發音拼音 / 備註（選填）</label><input class="input" id="phRomIn" value="'+esc(p.rom||"")+'" placeholder="例如：Kho nam khaeng noi"></div>'+
+   '<div class="row between mt12">'+
+    '<button class="btn pri" style="flex:1" data-act="savePhrase">💾 儲存句型</button>'+
+    (!isNew ? '<button class="btn danger" data-act="delPhraseModal">🗑️ 刪除</button>' : '')+
+   '</div></div></div>';
+}
+
 function modalEventHTML(){
   var isNew = S.sel.i === -1;
   var e = isNew ? {t:"12:00", a:"", type:"sight", d:"", tag:"", warn:false, m:""} : S.days[S.sel.d].ev[S.sel.i];
@@ -843,7 +897,6 @@ function modalEventHTML(){
    '<div class="row between"><span class="pill">D'+(S.sel.d+1)+'・'+(isNew?'新增行程':'編輯行程與筆記')+'</span>'+
    '<button class="btn sm" data-act="close">✕</button></div>';
 
-  /* 自由編輯表單 */
   h += '<div class="card-sm mt12" style="padding:12px;background:var(--soft)">'+
    '<div class="b" style="font-size:13px;margin-bottom:6px">✏️ 行程內容（可自由修改）</div>'+
    '<div class="grid2">'+
@@ -877,7 +930,6 @@ function modalEventHTML(){
   return h + '</div></div>';
 }
 
-/* 編輯當日標題與小提醒彈窗 */
 function modalDayHTML(){
   var d = S.days[S.day];
   return '<div class="mask" data-act="close"><div class="sheet card">'+
@@ -894,7 +946,6 @@ function modalDayHTML(){
    (S.days.length>1?'<button class="btn danger" data-act="delDay">🗑️ 刪除此天</button>':'')+'</div></div></div>';
 }
 
-/* 編輯全站標題與備份還原彈窗 */
 function modalTripHTML(){
   return '<div class="mask" data-act="close"><div class="sheet card">'+
    '<div class="row between"><span class="pill">⚙️ 旅程設定與資料備份</span><button class="btn sm" data-act="close">✕</button></div>'+
@@ -904,7 +955,7 @@ function modalTripHTML(){
    '<button class="btn pri mt12" style="width:100%" data-act="saveTrip">💾 儲存旅程設定</button>'+
    '<hr style="margin:16px 0;border:none;border-top:2px dashed rgba(31,61,43,.2)">'+
    '<div class="b" style="font-size:14px">📦 資料備份與同步（JSON）</div>'+
-   '<div class="muted" style="font-size:12px;margin-top:4px">編輯完行程或記帳後，可匯出 JSON 備份檔傳到 LINE 群組，旅伴匯入即可同步最新行程！</div>'+
+   '<div class="muted" style="font-size:12px;margin-top:4px">編輯完行程、會話卡或記帳後，可匯出 JSON 備份檔傳到 LINE 群組，旅伴匯入即可同步！</div>'+
    '<div class="grid2 mt8">'+
     '<button class="btn acc" data-act="exportJSON">📤 匯出備份檔</button>'+
     '<label class="btn">📥 匯入備份檔<input type="file" id="importJSONIn" accept=".json" class="hidden"></label>'+
@@ -913,7 +964,6 @@ function modalTripHTML(){
   '</div></div>';
 }
 
-/* 編輯資訊頁各區塊彈窗 */
 function modalInfoHTML(){
   var k = S.editInfoModal;
   var h = '<div class="mask" data-act="close"><div class="sheet card">'+
@@ -961,7 +1011,6 @@ function modalInfoHTML(){
   return h + '</div></div>';
 }
 
-/* 大字全螢幕展示卡片（給司機或店員看） */
 function bigCardHTML(){
   return '<div class="big-show" data-act="closeBig">'+
    '<div style="font-size:15px;opacity:.9;margin-bottom:12px">'+esc(S.bigCard.zh)+'</div>'+
@@ -1011,7 +1060,7 @@ setInterval(tick,1000);
    全站事件處理
    ========================================================= */
 document.addEventListener("click",function(ev){
-  var t=ev.target.closest("[data-act],[data-tab],[data-day],[data-filter],[data-ev],[data-ck],[data-editck],[data-delck],[data-delexp],[data-splitgi],[data-delpresplit],[data-delph],[data-prev],[data-phlang],[data-phcat],[data-togglewho],[data-togglebk],[data-delbk],[data-dellink]");
+  var t=ev.target.closest("[data-act],[data-tab],[data-day],[data-filter],[data-ev],[data-ck],[data-editck],[data-delck],[data-delexp],[data-splitgi],[data-delpresplit],[data-delph],[data-prev],[data-phcat],[data-editph],[data-delphcard],[data-togglewho],[data-togglebk],[data-delbk],[data-dellink]");
   if(!t) return;
   var ds=t.dataset;
 
@@ -1039,8 +1088,25 @@ document.addEventListener("click",function(ev){
     save("presplit",S.presplit); render(); return;
   }
   if(ds.delpresplit!==undefined){ S.presplit.splice(+ds.delpresplit,1); save("presplit",S.presplit); render(); return; }
-  if(ds.phlang){ S.phraseLang=ds.phlang; S.phraseCat="all"; render(); return; }
   if(ds.phcat){ S.phraseCat=ds.phcat; render(); return; }
+
+  /* 會話卡單項編輯與刪除 */
+  if(ds.editph){
+    var phObj = S.phrases.filter(function(x){return x.id===ds.editph;})[0];
+    if(phObj){
+      S.editPhraseModal = {mode:"edit", id:phObj.id, cat:phObj.cat, zh:phObj.zh, foreign:phObj.foreign, rom:phObj.rom||""};
+      render();
+    }
+    return;
+  }
+  if(ds.delphcard){
+    S.phrases = S.phrases.filter(function(x){return x.id!==ds.delphcard;});
+    save("phrases", S.phrases);
+    toast("🗑️ 已刪除該句型");
+    render();
+    return;
+  }
+
   if(ds.togglewho){
     var w=ds.togglewho, idx=S.expWho.indexOf(w);
     if(idx>=0) S.expWho.splice(idx,1); else S.expWho.push(w);
@@ -1056,16 +1122,34 @@ document.addEventListener("click",function(ev){
   if(ds.dellink!==undefined){ S.links.splice(+ds.dellink,1); save("links",S.links); render(); return; }
 
   switch(ds.act){
-    case "theme": S.theme=S.theme==="mint"?"forest":"mint"; save("theme",S.theme); toast(S.theme==="mint"?"🎨 已切換為「薄荷抹茶」":"🎨 已切換為「清邁森林綠」"); render(); break;
+    case "theme":
+      var curIdx = THEMES.findIndex(function(x){return x.id===S.theme;});
+      var nextTh = THEMES[(curIdx + 1) % THEMES.length];
+      S.theme = nextTh.id;
+      save("theme", S.theme);
+      toast("🎨 已切換為「" + nextTh.name + "」");
+      render();
+      break;
+    case "dayStep":
+      var step = +ds.dir;
+      var nday = S.day + step;
+      if(nday >= 0 && nday < S.days.length){
+        S.day = nday;
+        S.filter = "all";
+        render();
+      } else {
+        var sc = document.getElementById("daysScroller");
+        if(sc) sc.scrollBy({left: step * 180, behavior: "smooth"});
+      }
+      break;
     case "ebook": S.ebook=true; window.scrollTo(0,0); render(); break;
     case "closebook": S.ebook=false; render(); break;
     case "close":
-      if(ev.target===t||t.tagName==="BUTTON"){ S.sel=null; S.editDayModal=false; S.editTripModal=false; S.editInfoModal=null; render(); }
+      if(ev.target===t||t.tagName==="BUTTON"){ S.sel=null; S.editDayModal=false; S.editTripModal=false; S.editInfoModal=null; S.editPhraseModal=null; render(); }
       break;
     case "closeBig": S.bigCard=null; render(); break;
     case "star": var id2=evId(S.sel.d,S.sel.i),n2=nd(id2); n2.star=!n2.star; S.notes[id2]=n2; save("notes",S.notes); render(); break;
 
-    /* 行程自由編輯動作 */
     case "newEv": S.sel={d:S.day, i:-1}; render(); break;
     case "saveEv":
       var tm=document.getElementById("evTime").value.trim()||"全天",
@@ -1108,7 +1192,6 @@ document.addEventListener("click",function(ev){
       if(S.days.length<=1) break;
       S.days.splice(S.day,1); S.day=Math.max(0,S.day-1); save("days",S.days); S.editDayModal=false; toast("🗑️ 已刪除該天"); render(); break;
 
-    /* 旅程總設定與備份 */
     case "editTrip":
     case "backupMenu": S.editTripModal=true; render(); break;
     case "saveTrip":
@@ -1117,7 +1200,7 @@ document.addEventListener("click",function(ev){
       S.trip.weatherAll=document.getElementById("trWeather").value.trim();
       save("trip",S.trip); S.editTripModal=false; toast("✅ 已儲存旅程設定"); render(); break;
     case "exportJSON":
-      var payload = {trip:S.trip,hotel:S.hotel,flights:S.flights,seats:S.seats,members:S.members,days:S.days,check:S.check,bookings:S.bookings,presplit:S.presplit,exp:S.exp,links:S.links};
+      var payload = {trip:S.trip,hotel:S.hotel,flights:S.flights,seats:S.seats,members:S.members,days:S.days,check:S.check,bookings:S.bookings,presplit:S.presplit,exp:S.exp,links:S.links,phrases:S.phrases};
       var a=document.createElement("a");
       a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       a.download="ChiangMai_Trip_Backup.json";
@@ -1125,7 +1208,6 @@ document.addEventListener("click",function(ev){
       toast("📤 已匯出 JSON 備份檔"); break;
     case "dl": downloadOffline(); break;
 
-    /* 資訊頁各區塊編輯 */
     case "openInfoEdit": S.editInfoModal=ds.kind; render(); break;
     case "saveHotel":
       S.hotel.name=document.getElementById("htName").value.trim();
@@ -1165,7 +1247,6 @@ document.addEventListener("click",function(ev){
       if(!lkn || !lku){ toast("⚠️ 請輸入名稱與網址"); break; }
       S.links.push({n:lkn, u:lku, d:lkd}); save("links",S.links); S.editInfoModal=null; toast("✅ 已新增連結"); render(); break;
 
-    /* 旅伴編輯 & 記帳 */
     case "editMembers":
       var curStr = S.members.join("、");
       var inp = prompt("請輸入旅伴名字（用頓號或逗號分隔）：", curStr);
@@ -1184,7 +1265,6 @@ document.addEventListener("click",function(ev){
       S.exp.unshift({id:"e"+Date.now(),item:item,thb:amt,twd:Math.round(amt*rate),day:+document.getElementById("expDay").value,cat:document.getElementById("expCat").value,payer:payer,who:S.expWho.slice()});
       save("exp",S.exp); S.calc=null; toast("💰 已記下一筆開支並更新分帳！"); render(); break;
 
-    /* 工具頁動作：定位找公廁藥局、翻譯、語音、大字卡 */
     case "findNear":
       var qType = ds.q;
       toast("📍 正在開啟 Google 地圖搜尋附近位置…");
@@ -1199,7 +1279,75 @@ document.addEventListener("click",function(ev){
         window.open(gmap(qType + " near me"), "_blank", "noopener");
       }
       break;
+    case "setTrDir":
+      S.trDir = ds.dir;
+      S.trResult = "";
+      render();
+      break;
+    case "clearTr":
+      S.trText = "";
+      S.trResult = "";
+      render();
+      break;
     case "doTranslate": runTranslate(); break;
+    case "saveTrToPhrase":
+      var isZ2T = S.trDir === "zh2th";
+      S.editPhraseModal = {
+        mode: "new",
+        cat: S.phraseCat==="all" ? "basic" : S.phraseCat,
+        zh: isZ2T ? S.trText : S.trResult,
+        foreign: isZ2T ? S.trResult : S.trText,
+        rom: ""
+      };
+      render();
+      break;
+    case "newPhrase":
+      S.editPhraseModal = {
+        mode: "new",
+        cat: S.phraseCat==="all" ? "basic" : S.phraseCat,
+        zh: "",
+        foreign: "",
+        rom: ""
+      };
+      render();
+      break;
+    case "savePhrase":
+      var pCat = document.getElementById("phCatIn").value,
+          pZh = document.getElementById("phZhIn").value.trim(),
+          pFg = document.getElementById("phFgIn").value.trim(),
+          pRom = document.getElementById("phRomIn").value.trim();
+      if(!pZh || !pFg){ toast("⚠️ 請輸入中文意思與泰文內容"); break; }
+      if(S.editPhraseModal.mode === "new"){
+        S.phrases.unshift({id:"p_"+Date.now(), cat:pCat, zh:pZh, foreign:pFg, rom:pRom, lang:"th-TH"});
+        toast("⭐ 已新增自訂會話卡！");
+      } else {
+        var targetPh = S.phrases.filter(function(x){return x.id===S.editPhraseModal.id;})[0];
+        if(targetPh){ targetPh.cat=pCat; targetPh.zh=pZh; targetPh.foreign=pFg; targetPh.rom=pRom; }
+        toast("✅ 已更新會話卡！");
+      }
+      save("phrases", S.phrases);
+      S.editPhraseModal = null;
+      render();
+      break;
+    case "delPhraseModal":
+      S.phrases = S.phrases.filter(function(x){return x.id!==S.editPhraseModal.id;});
+      save("phrases", S.phrases);
+      S.editPhraseModal = null;
+      toast("🗑️ 已刪除該句型");
+      render();
+      break;
+    case "resetPhrases":
+      if(S.resetPhArm && Date.now()-S.resetPhArm<3000){
+        S.resetPhArm = 0;
+        S.phrases = clone(DEFAULT_PHRASES);
+        save("phrases", S.phrases);
+        toast("↺ 已還原預設泰文會話卡");
+        render();
+      } else {
+        S.resetPhArm = Date.now();
+        toast("⚠️ 自訂句型會被清除，3 秒內再按一次確認");
+      }
+      break;
     case "speakStr": speakText(ds.txt, ds.lang); break;
     case "bigStr": S.bigCard={zh:ds.zh, fg:ds.fg, rom:ds.rom||""}; render(); break;
   }
@@ -1212,7 +1360,6 @@ document.addEventListener("input",function(ev){
 });
 document.addEventListener("change",function(ev){
   if(ev.target.id==="rateIn"){ render(); }
-  if(ev.target.id==="trTargetSel"){ S.trTarget=ev.target.value; render(); }
   if(ev.target.id==="expPayer"){ S.expPayer=ev.target.value; }
   if(ev.target.id==="importJSONIn"){
     var file=ev.target.files[0]; if(!file) return;
@@ -1231,6 +1378,7 @@ document.addEventListener("change",function(ev){
         if(d.presplit){ S.presplit=d.presplit; save("presplit",S.presplit); }
         if(d.exp){ S.exp=d.exp; save("exp",S.exp); }
         if(d.links){ S.links=d.links; save("links",S.links); }
+        if(d.phrases){ S.phrases=d.phrases; save("phrases",S.phrases); }
         S.editTripModal=false; toast("🎉 備份資料已成功匯入！"); render();
       }catch(e){ toast("❌ JSON 檔案格式錯誤"); }
     };
