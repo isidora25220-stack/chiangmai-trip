@@ -438,59 +438,122 @@ if("speechSynthesis" in window){
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 var activeTTSAudio = null;
-function playFallbackThaiTTS(txt, lang){
+var sharedAudioEl = null;
+
+function unlockMobileAudio(){
   try{
-    if(activeTTSAudio){
-      activeTTSAudio.pause();
-      activeTTSAudio = null;
+    if(!sharedAudioEl){
+      sharedAudioEl = new Audio();
+      sharedAudioEl.setAttribute("playsinline", "");
     }
-    var tl = (lang && lang.toLowerCase().indexOf("zh") === 0) ? "zh-TW" : "th";
-    var url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + tl + "&q=" + encodeURIComponent(txt);
-    var audio = new Audio();
-    audio.referrerPolicy = "no-referrer";
-    audio.src = url;
-    activeTTSAudio = audio;
-    audio.onplaying = function(){ toast("🔊 正在播放泰文語音..."); };
-    var p = audio.play();
-    if(p && typeof p.catch === "function"){
-      p.catch(function(){});
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(AudioCtx){
+      var ctx = new AudioCtx();
+      if(ctx.state === "suspended") ctx.resume();
     }
   }catch(e){}
 }
+
+function playCloudThaiTTS(txt, lang, onFail){
+  var isZh = lang && lang.toLowerCase().indexOf("zh") === 0;
+  var encoded = encodeURIComponent(txt);
+  var urls = isZh
+    ? [
+        "https://api.streamelements.com/kappa/v2/speech?voice=Zhiyu&text=" + encoded,
+        "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=zh-TW&q=" + encoded
+      ]
+    : [
+        "https://api.streamelements.com/kappa/v2/speech?voice=Achara&text=" + encoded,
+        "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=th&q=" + encoded,
+        "https://dict.youdao.com/dictvoice?audio=" + encoded + "&le=th"
+      ];
+
+  var idx = 0;
+  function tryNext(){
+    if(idx >= urls.length){
+      if(typeof onFail === "function") onFail();
+      return;
+    }
+    var url = urls[idx++];
+    try{
+      if(activeTTSAudio){
+        activeTTSAudio.pause();
+        activeTTSAudio.onended = null;
+        activeTTSAudio.onerror = null;
+      }
+      var audio = sharedAudioEl || new Audio();
+      audio.setAttribute("playsinline", "");
+      audio.referrerPolicy = "no-referrer";
+      audio.crossOrigin = "anonymous";
+      audio.src = url;
+      activeTTSAudio = audio;
+
+      var started = false;
+      audio.onplaying = function(){
+        started = true;
+        toast("🔊 正在播放泰文語音...");
+      };
+      audio.onerror = function(){
+        if(!started) tryNext();
+      };
+      var playPromise = audio.play();
+      if(playPromise && typeof playPromise.catch === "function"){
+        playPromise.catch(function(){
+          if(!started) tryNext();
+        });
+      }
+    }catch(e){
+      tryNext();
+    }
+  }
+  tryNext();
+}
+
+function speakWithNativeSynthesis(txt, targetLang, onFail){
+  if(!("speechSynthesis" in window)){
+    if(typeof onFail === "function") onFail();
+    return;
+  }
+  try{
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
+    var voices = window.speechSynthesis.getVoices() || cachedVoices;
+    var prefix = targetLang.toLowerCase().split("-")[0];
+    var matched = voices.filter(function(v){
+      return v.lang && v.lang.toLowerCase().replace("_","-").indexOf(prefix) === 0;
+    });
+    if(matched.length === 0){
+      if(typeof onFail === "function") onFail();
+      return;
+    }
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = targetLang;
+    u.voice = matched[0];
+    u.rate = 0.88;
+    u.volume = 1;
+    u.onstart = function(){ toast("🔊 正在朗讀泰文發音..."); };
+    u.onerror = function(){
+      if(typeof onFail === "function") onFail();
+    };
+    window.speechSynthesis.speak(u);
+  }catch(e){
+    if(typeof onFail === "function") onFail();
+  }
+}
+
 function speakText(txt, lang){
   if(!txt) return;
   var targetLang = lang || "th-TH";
-  if(activeTTSAudio){
-    activeTTSAudio.pause();
-    activeTTSAudio = null;
-  }
-  var hasThaiVoice = false;
-  if("speechSynthesis" in window){
-    try{
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.resume();
-      var voices = window.speechSynthesis.getVoices() || cachedVoices;
-      var matched = voices.filter(function(v){
-        return v.lang && v.lang.toLowerCase().replace("_","-").indexOf(targetLang.toLowerCase().split("-")[0]) === 0;
-      });
-      hasThaiVoice = matched.length > 0;
-      var u = new SpeechSynthesisUtterance(txt);
-      u.lang = targetLang;
-      if(hasThaiVoice) u.voice = matched[0];
-      u.rate = 0.88;
-      u.volume = 1;
-      u.onstart = function(){ toast("🔊 正在朗讀泰文發音..."); };
-      u.onerror = function(){
-        if(!hasThaiVoice) playFallbackThaiTTS(txt, targetLang);
-      };
-      window.speechSynthesis.speak(u);
-      if(!hasThaiVoice){
-        playFallbackThaiTTS(txt, targetLang);
-      }
-      return;
-    }catch(e){}
-  }
-  playFallbackThaiTTS(txt, targetLang);
+  unlockMobileAudio();
+  toast("⏳ 正在載入泰文發音...");
+
+  // 優先使用雲端泰語真人語音流 (解決手機/電腦未安裝離線泰語包時無聲的問題)
+  playCloudThaiTTS(txt, targetLang, function(){
+    // 若雲端引擎無回應（例如離線狀態），自動切換為瀏覽器原生語音引擎
+    speakWithNativeSynthesis(txt, targetLang, function(){
+      toast("⚠️ 目前無法播放語音，請確認網路連線或手機音量");
+    });
+  });
 }
 function safeMath(expr){
   var s=String(expr).replace(/[×xX]/g,"*").replace(/÷/g,"/").replace(/\s+/g,"");
