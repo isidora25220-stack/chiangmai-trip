@@ -1,90 +1,2809 @@
-// ... existing code ...
-function copyText(txt){
-  var host=document.querySelector(".sheet")||document.body;
-  var ta=document.createElement("textarea");
-  ta.value=txt; ta.setAttribute("readonly","");
-  ta.style.position="fixed"; ta.style.left="-9999px"; ta.style.opacity="0";
-  host.appendChild(ta); ta.select(); ta.setSelectionRange(0,99999);
-  try{
-    var ok=document.execCommand("copy");
-    if(ok) toast("📋 已複製到剪貼簿！");
-    else toast("⚠️ 複製失敗，請長按文字複製");
-  }catch(e){ toast("⚠️ 複製失敗，請長按文字複製"); }
-  ta.remove();
-}
-function safeMath(expr){
-// ... existing code ...
-      (S.transResult?
-        '<div class="card-sm mt8" style="padding:12px;background:#fff">'+
-          '<div class="muted" style="font-size:11px">翻譯結果：</div>'+
-          '<div class="b mt6" style="font-size:18px;line-height:1.4">'+esc(S.transResult)+'</div>'+
-          '<div class="row wrap-flex mt8" style="gap:6px">'+
-            '<button class="btn sm pri" data-act="bigtrans">🔍 放大給店員看</button>'+
-            '<button class="btn sm" data-act="copytrans">📋 複製</button>'+
-          '</div>'+
-        '</div>':'')+
-    '</div>';
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清邁九日慢遊 2027/01/16–01/24｜清邁自由行手帳</title>
+    <meta name="theme-color" content="#2E9E5B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="清邁慢遊">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== 清邁森林綠 × 純白清新風格 CSS Variables ==================== */
+        :root {
+            --color-primary: #2E9E5B;        /* 清邁森林綠 (主要按鈕、主題色 #2E9E5B) */
+            --color-primary-hover: #237E47;
+            --color-primary-light: #E8F6EE;  /* 嫩芽淺綠 (柔和小徽章、選中底色) */
+            --color-primary-border: #BFE6CE; /* 淺綠邊框 */
+            --color-accent: #F59E0B;         /* 泰北暖陽金 (次要亮點強調) */
+            --color-accent-light: #FEF3C7;
+            --color-background: #F6F9F7;     /* 清新薄荷白底色 */
+            --color-surface: #FFFFFF;        /* 純淨白卡片底色 */
+            --color-muted: #EEF3F0;          /* 柔和淺灰綠次要按鈕 */
+            --color-muted-hover: #E1EAE5;
+            --color-text: #1E2D24;           /* 深森林墨綠主文字 */
+            --color-text-secondary: #5F7367; /* 柔和灰綠次要文字 */
+            --color-border: #E2ECE6;         /* 清爽淺綠邊框 */
+        }
 
-  /* 實用泰文手指會話卡（支援大字展示與自由增減） */
-  h+='<div class="sec-title"><span>🗣️ 實用泰文手指會話卡</span><button class="btn sm pri" data-act="addphrase">＋ 新增會話句</button></div>';
-  S.phrases.forEach(function(p, idx){
-    h+='<div class="card-sm mt8" style="padding:12px">'+
-      '<div class="row between" style="gap:6px">'+
-        '<span class="pill">'+esc(p.cat)+'</span>'+
-        '<div class="row" style="gap:4px">'+
-          '<button class="btn sm" data-editphrase="'+idx+'" title="編輯">✎</button>'+
-          '<button class="btn sm danger" data-delphrase="'+idx+'" title="刪除">✕</button>'+
-        '</div>'+
-      '</div>'+
-      '<div class="muted b mt6" style="font-size:12.5px">'+esc(p.zh)+'</div>'+
-      '<div class="b mt6" style="font-size:17px;line-height:1.35">'+esc(p.target)+'</div>'+
-      (p.pron?'<div class="muted" style="font-size:11px;margin-top:3px">'+esc(p.pron)+'</div>':'')+
-      '<button class="btn sm pri mt8" style="width:100%" data-bigphrase="'+idx+'">🔍 放大給店員 / 司機看</button>'+
-    '</div>';
-  });
-// ... existing code ...
-  /* 8. 大字卡放大展示視窗 */
-  if(S.bigCard){
-    return '<div class="mask" data-act="close"><div class="sheet card" style="text-align:center">'+
-     '<div class="row between"><span class="pill">'+esc(S.bigCard.cat)+'</span><button class="btn sm" data-act="close">✕</button></div>'+
-     '<div class="muted b mt12" style="font-size:14px">'+esc(S.bigCard.zh)+'</div>'+
-     '<div class="card-sm mt12" style="padding:20px;background:var(--soft)">'+
-       '<div class="b" style="font-size:28px;line-height:1.4;word-break:break-word">'+esc(S.bigCard.target)+'</div>'+
-     '</div>'+
-     (S.bigCard.pron?'<div class="muted mt8" style="font-size:12px">'+esc(S.bigCard.pron)+'</div>':'')+
-     '<div class="grid2 mt16">'+
-       '<button class="btn acc" data-act="copybig">📋 複製文字</button>'+
-       '<button class="btn pri" data-act="close">關閉大字卡</button>'+
-     '</div>'+
-    '</div></div>';
-  }
-// ... existing code ...
-  /* 互動事件監聽 */
-  document.addEventListener("click",function(ev){
-    var t=ev.target.closest("[data-act],[data-tab],[data-day],[data-editday],[data-filter],[data-ev],[data-moveev],[data-ck],[data-delck],[data-delexp],[data-split],[data-delph],[data-prev],[data-editphrase],[data-delphrase],[data-bigphrase],[data-nearby],[data-delmem],[data-editfl],[data-togglebk],[data-delbk],[data-delprepaid],[data-copy]");
-    if(!t) return;
-    var ds=t.dataset;
-// ... existing code ...
-  if(ds.delprepaid!==undefined){ S.prepaid.splice(+ds.delprepaid,1); save("prepaid",S.prepaid); toast("🗑️ 已刪除先付項目"); render(); return; }
-  /* 會話卡操作 */
-  if(ds.editphrase!==undefined){ S.phraseModal={mode:"edit", idx:+ds.editphrase}; render(); return; }
-  if(ds.delphrase!==undefined){ S.phrases.splice(+ds.delphrase,1); save("phrases",S.phrases); toast("🗑️ 已刪除會話卡"); render(); return; }
-  if(ds.bigphrase!==undefined){ S.bigCard=S.phrases[+ds.bigphrase]; render(); return; }
-// ... existing code ...
-    case "bigtrans":
-      var tLang = S.transDir.split("|")[1] === "zh-TW" ? "zh-TW" : "th-TH";
-      S.bigCard = { cat:"即時翻譯大字卡", zh:S.transText, target:S.transResult, lang:tLang, pron:"請直接出示此畫面給店員或司機看" };
-      render(); break;
-    case "copytrans": copyText(S.transResult); break;
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
 
-    /* 會話卡 */
-    case "addphrase": S.phraseModal={mode:"add"}; render(); break;
-    case "savephrase":
-      var pZh=document.getElementById("edPhZh").value.trim(), pT=document.getElementById("edPhTarget").value.trim();
-      if(!pZh || !pT){ toast("⚠️ 請填寫中文與泰文句子"); break; }
-      var obj={ cat:document.getElementById("edPhCat").value.trim()||"泰語｜常用會話", lang:"th-TH", zh:pZh, target:pT, pron:document.getElementById("edPhPron").value.trim() };
-      if(S.phraseModal.mode==="edit") S.phrases[S.phraseModal.idx]=obj;
-      else S.phrases.unshift(obj);
-      save("phrases",S.phrases); S.phraseModal=null; toast("✅ 已儲存泰文會話卡"); render(); break;
-    case "copybig": if(S.bigCard) copyText(S.bigCard.target); break;
-// ... existing code ...
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 卡片樣式 */
+        .cm-card {
+            background-color: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            border-radius: 20px;
+            box-shadow: 0 2px 10px -4px rgba(30, 45, 36, 0.05);
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        }
+        .cm-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -6px rgba(46, 158, 91, 0.12);
+            border-color: var(--color-primary-border);
+        }
+
+        /* 按鈕系統 */
+        .btn-cm-primary {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            transition: background-color 180ms ease, transform 180ms ease;
+        }
+        .btn-cm-primary:hover { background-color: var(--color-primary-hover); }
+
+        .btn-cm-secondary {
+            background-color: var(--color-muted);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            transition: background-color 180ms ease;
+        }
+        .btn-cm-secondary:hover { background-color: var(--color-muted-hover); }
+
+        .btn-cm-soft {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary-hover);
+            border: 1px solid var(--color-primary-border);
+            transition: filter 180ms ease;
+        }
+        .btn-cm-soft:hover { filter: brightness(0.96); }
+
+        .btn-cm-amber {
+            background-color: var(--color-accent-light);
+            color: #92400E;
+            border: 1px solid #FDE68A;
+            transition: filter 180ms ease;
+        }
+        .btn-cm-amber:hover { filter: brightness(0.96); }
+
+        /* 主分頁切換 */
+        .tab-btn {
+            transition: all 180ms ease;
+            color: var(--color-text-secondary);
+        }
+        .tab-btn:hover {
+            background-color: var(--color-muted);
+            color: var(--color-primary);
+        }
+        .tab-btn.active {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px -2px rgba(46, 158, 91, 0.30);
+        }
+
+        /* 每日選擇膠囊 */
+        .day-pill {
+            transition: all 180ms ease;
+            background-color: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            color: var(--color-text);
+        }
+        .day-pill:hover {
+            background-color: var(--color-primary-light);
+            border-color: var(--color-primary-border);
+        }
+        .day-pill.active {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px -4px rgba(46, 158, 91, 0.32);
+        }
+        .day-pill.active .day-edit-btn {
+            color: #FFFFFF;
+        }
+        .day-pill.active .day-edit-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop { animation: heartPop 220ms ease; }
+
+        /* 輸入框統一樣式 */
+        .cm-input {
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--color-border);
+            color: var(--color-text);
+            border-radius: 14px;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+        .cm-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(46, 158, 91, 0.12);
+        }
+
+        @media print {
+            header, nav, footer, button, .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
+            .cm-card { box-shadow: none !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#E8F6EE] selection:text-[#1E2D24]">
+
+    <!-- 頂部導覽列 (純白 + 森林綠 #2E9E5B 品牌識別) -->
+    <header class="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2ECE6]">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- 品牌 Logo：清邁小象與山林綠徽章 -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-[#2E9E5B] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <!-- 清邁大象與蘭納山巒簡潔插畫 -->
+                    <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 14C6.5 14 5 16 5 18.5C5 21 6.8 22.5 9 22.5"/>
+                        <path d="M23 14C25.5 14 27 16 27 18.5C27 21 25.2 22.5 23 22.5"/>
+                        <rect x="8.5" y="9" width="15" height="14" rx="7" fill="#FFFFFF" stroke="none"/>
+                        <path d="M16 17V23C16 24.7 17.3 25.7 18.8 25.7C20 25.7 20.8 24.8 20.8 23.7" stroke="#2E9E5B"/>
+                        <circle cx="13" cy="15" r="1.1" fill="#2E9E5B" stroke="none"/>
+                        <circle cx="19" cy="15" r="1.1" fill="#2E9E5B" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-[#1E2D24]">清邁九日慢遊</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6EE] text-[#237E47] border border-[#BFE6CE]">
+                            🌿 2027/01/16–01/24
+                        </span>
+                    </div>
+                    <p id="header-subtitle" class="text-[11px] text-[#5F7367] font-medium">CHIANG MAI · 9 DAYS SLOW TRAVEL</p>
+                </div>
+            </div>
+
+            <!-- 右側隨身工具：泰銖匯率速算器 & 備份/離線下載 -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- 泰銖匯率膠囊 (預設 1 THB ≈ 0.92 TWD) -->
+                <div class="flex items-center bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl px-2.5 py-1.5 gap-1.5" title="可自由調整匯率，預設 1 THB ≈ 0.92 TWD">
+                    <span class="text-xs font-extrabold text-[#2E9E5B]">฿</span>
+                    <input type="number" id="quick-thb" value="100" oninput="convertFromTHB()" class="w-12 sm:w-16 text-xs font-bold bg-transparent focus:outline-none text-right text-[#1E2D24]" aria-label="泰銖金額">
+                    <span class="text-[11px] text-[#5F7367]">≈ NT$</span>
+                    <span id="quick-twd" class="text-xs font-extrabold text-[#2E9E5B]">92</span>
+                </div>
+
+                <!-- 匯出 JSON 備份 -->
+                <button onclick="exportItineraryJSON()" title="匯出全站備份檔 (.json)" class="p-2.5 rounded-2xl btn-cm-secondary text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-export text-[#2E9E5B]"></i>
+                    <span class="hidden md:inline">匯出備份</span>
+                </button>
+                <!-- 匯入 JSON 備份 -->
+                <label title="匯入備份檔 (.json)" class="p-2.5 rounded-2xl btn-cm-secondary text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-import text-[#2E9E5B]"></i>
+                    <span class="hidden md:inline">匯入</span>
+                    <input type="file" accept=".json" onchange="importItineraryJSON(event)" class="hidden">
+                </label>
+                <!-- 離線下載 HTML -->
+                <button onclick="downloadOfflineHTML()" title="下載單一離線 HTML 網頁" class="hidden sm:flex p-2.5 rounded-2xl btn-cm-soft text-xs font-bold items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden lg:inline">離線下載</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 清邁森林綠主視覺 Banner -->
+    <section class="max-w-5xl mx-auto px-4 pt-5 pb-3">
+        <div class="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#2E9E5B] via-[#288C50] to-[#1E6E3E] text-white p-6 sm:p-8 shadow-sm">
+            <!-- 右側清邁素帖山脈、佛塔與熱帶棕櫚葉裝飾 -->
+            <div class="pointer-events-none absolute -right-4 -bottom-4 sm:right-6 sm:bottom-2 opacity-20">
+                <svg class="w-44 h-36 sm:w-56 sm:h-44" viewBox="0 0 220 160" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 140L75 65L130 140H20Z" fill="#FFFFFF" fill-opacity="0.25"/>
+                    <path d="M95 140L145 78L195 140H95Z" fill="#FFFFFF" fill-opacity="0.35"/>
+                    <circle cx="165" cy="36" r="14" fill="#FFFFFF" fill-opacity="0.4"/>
+                    <path d="M40 140C40 112 22 98 10 96M40 140C40 115 58 102 72 100"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-xs font-bold text-white">
+                        🌿 蘭納古城 × 素帖山雙龍寺 × 尼曼文青咖啡 × 大象保護營
+                    </span>
+                    <button onclick="openEditOverviewModal()" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold flex items-center gap-1 transition">
+                        <i class="fa-solid fa-pen text-[10px]"></i> 編輯旅程總覽
+                    </button>
+                </div>
+
+                <h2 id="hero-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2 leading-snug">
+                    清邁九日慢遊 2027/01/16–01/24
+                </h2>
+                <p id="hero-desc" class="text-xs sm:text-sm text-white/90 leading-relaxed mb-4">
+                    一月涼季最舒服的清邁山城之旅！從古城紅磚門與雙龍寺、尼曼路設計咖啡館、友善大象保護營到週末創意市集，行程、照片、泰語會話與旅伴分帳一手掌握。
+                </p>
+
+                <div id="overview-pills" class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                    <!-- JS 動態渲染 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主功能分頁導覽列 -->
+    <nav class="sticky top-[65px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2ECE6] py-2.5">
+        <div class="max-w-5xl mx-auto px-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="switchMainTab('itinerary')" id="nav-itinerary" class="tab-btn active shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i class="fa-regular fa-calendar-check"></i>
+                每日行程 (9天)
+            </button>
+            <button onclick="switchMainTab('flight-hotel')" id="nav-flight-hotel" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-plane-up"></i>
+                航班與住宿
+            </button>
+            <button onclick="switchMainTab('food')" id="nav-food" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-utensils"></i>
+                泰北必吃美食
+            </button>
+            <button onclick="switchMainTab('prep')" id="nav-prep" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-language"></i>
+                翻譯・救援・準備
+            </button>
+            <button onclick="switchMainTab('budget')" id="nav-budget" class="tab-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-wallet"></i>
+                記帳與分帳
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主內容區 -->
+    <main class="max-w-5xl mx-auto px-4 py-6">
+
+        <!-- ==================== 1. 每日行程 (ITINERARY) ==================== -->
+        <section id="tab-itinerary" class="tab-content space-y-5">
+            <!-- Day 1 ~ Day 9 切換列 -->
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" id="day-selector"></div>
+
+            <!-- 當日主題資訊卡 -->
+            <div id="day-header-card" class="cm-card p-5 sm:p-6"></div>
+
+            <!-- 行程時間軸卡片列表 -->
+            <div id="itinerary-timeline" class="space-y-4"></div>
+
+            <!-- 底部操作按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+                <button onclick="openAddItemModal()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl btn-cm-primary font-bold text-sm flex items-center justify-center gap-2 shadow-xs">
+                    <i class="fa-solid fa-plus"></i> 新增當日行程
+                </button>
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="copyItineraryAsText()" class="px-4 py-2.5 rounded-2xl btn-cm-soft text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> 複製 LINE 行程表
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2.5 rounded-2xl btn-cm-secondary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> 列印 / PDF
+                    </button>
+                    <button onclick="resetAllToDefault()" class="px-3.5 py-2.5 rounded-2xl btn-cm-secondary text-xs font-bold flex items-center gap-1.5" title="恢復為預設清邁行程">
+                        <i class="fa-solid fa-rotate-left"></i> 重置預設
+                    </button>
+                </div>
+            </div>
+
+            <!-- 清邁旅行照片牆 -->
+            <div class="cm-card p-5 sm:p-6 mt-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-lg font-black text-[#1E2D24] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center"><i class="fa-solid fa-camera-retro"></i></span>
+                            我的清邁旅行照片牆
+                        </h3>
+                        <p class="text-xs text-[#5F7367] mt-0.5">上傳旅途精選照片，會自動壓縮保存並隨離線 HTML / 備份檔一起打包</p>
+                    </div>
+                    <label class="px-4 py-2 rounded-2xl btn-cm-primary text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 上傳照片
+                        <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event)" class="hidden">
+                    </label>
+                </div>
+                <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 航班與住宿 (FLIGHT & HOTEL) ==================== -->
+        <section id="tab-flight-hotel" class="tab-content hidden space-y-6">
+            <div class="cm-card p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#1E2D24] flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </span>
+                            航班資訊 (桃園 TPE ⇄ 清邁 CNX)
+                        </h2>
+                        <p class="text-xs text-[#5F7367] mt-1">點擊右上角鉛筆圖示即可修改實際航班時間、班號與訂位代號</p>
+                    </div>
+                    <button onclick="openAddFlightModal()" class="px-3.5 py-2 rounded-2xl btn-cm-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增航班
+                    </button>
+                </div>
+                <div id="flights-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div class="cm-card p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#1E2D24] flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center">
+                                <i class="fa-solid fa-bed"></i>
+                            </span>
+                            清邁住宿與交通筆記（8 晚）
+                        </h2>
+                        <p class="text-xs text-[#5F7367] mt-1">包含古城區、尼曼路設計旅店與山林度假村，支援一鍵複製地標與 Google Maps 導航</p>
+                    </div>
+                    <button onclick="openAddHotelModal()" class="px-3.5 py-2 rounded-2xl btn-cm-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增住宿
+                    </button>
+                </div>
+                <div id="hotels-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 泰北必吃美食清單 (FOOD GUIDE) ==================== -->
+        <section id="tab-food" class="tab-content hidden space-y-5">
+            <div class="cm-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#1E2D24] flex items-center gap-2">
+                            <span>🌿 清邁泰北必吃美食打卡清單</span>
+                            <span id="food-progress" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47]">已解鎖 0 / 10 道</span>
+                        </h2>
+                        <p class="text-xs text-[#5F7367] mt-1">點擊右上角愛心可收藏/打卡吃過的泰北料理，也可自由新增自己的口袋名單</p>
+                    </div>
+                    <button onclick="openAddFoodModal()" class="px-4 py-2 rounded-2xl btn-cm-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增美食
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterFood('all')" id="food-cat-all" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cm-primary">全部美食</button>
+                    <button onclick="filterFood('main')" id="food-cat-main" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cm-secondary">🍜 泰北經典主食</button>
+                    <button onclick="filterFood('grill')" id="food-cat-grill" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cm-secondary">🍗 炭烤與熱炒</button>
+                    <button onclick="filterFood('snack')" id="food-cat-snack" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cm-secondary">🥭 夜市小吃</button>
+                    <button onclick="filterFood('cafe')" id="food-cat-cafe" class="food-cat-btn px-3.5 py-2 rounded-2xl text-xs font-bold btn-cm-secondary">☕ 網美咖啡與泰奶</button>
+                </div>
+            </div>
+
+            <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== 4. 翻譯・救援・行前準備 (PREP & TOOLS) ==================== -->
+        <section id="tab-prep" class="tab-content hidden space-y-6">
+            <!-- 實用泰文手指會話卡 & 即時翻譯 -->
+            <div class="cm-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#1E2D24] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center"><i class="fa-solid fa-language"></i></span>
+                            實用泰文手指會話卡 & 即時翻譯
+                        </h2>
+                        <p class="text-xs text-[#5F7367] mt-1">支援即時繁中 ⇄ 泰文 / 英文互譯、泰語語音朗讀與大字卡展示，亦可自由新增常用句子</p>
+                    </div>
+                    <button onclick="openAddPhraseModal()" class="px-3.5 py-2 rounded-2xl btn-cm-primary text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 新增會話句
+                    </button>
+                </div>
+
+                <!-- 即時語言翻譯小工具 -->
+                <div class="bg-[#F6F9F7] border border-[#E2ECE6] rounded-[20px] p-4 sm:p-5 mb-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black text-[#237E47] flex items-center gap-1.5">
+                            🌿 即時語言翻譯機 (繁中 ⇄ 泰文 / 英文)
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <select id="trans-dir" onchange="updateTranslatePlaceholder()" class="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#E2ECE6] text-xs font-bold text-[#1E2D24] focus:outline-none">
+                                <option value="zh-TW|th">🇹🇼 繁體中文 ➔ 🇹🇭 泰文</option>
+                                <option value="th|zh-TW">🇹🇭 泰文 ➔ 🇹🇼 繁體中文</option>
+                                <option value="zh-TW|en">🇹🇼 繁體中文 ➔ 🇬🇧 英文</option>
+                            </select>
+                            <a href="https://translate.google.com/?sl=zh-TW&tl=th&op=images" target="_blank" class="px-3 py-1.5 rounded-xl btn-cm-soft text-xs font-bold flex items-center gap-1" title="開啟 Google 拍照翻譯泰文菜單">
+                                <i class="fa-solid fa-camera"></i> Google 拍照翻譯
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5 flex flex-col">
+                            <textarea id="trans-input" rows="2" placeholder="輸入想翻譯的中文（例如：請不要加香菜、不要太辣、按摩力道輕一點）..." class="w-full flex-1 p-3 bg-[#FFFFFF] border border-[#E2ECE6] rounded-2xl text-sm text-[#1E2D24] focus:outline-none focus:border-[#2E9E5B] resize-none"></textarea>
+                            <button onclick="runLiveTranslate()" id="trans-btn" class="mt-2 w-full py-2.5 rounded-2xl btn-cm-primary text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-language"></i> 立即翻譯
+                            </button>
+                        </div>
+                        <div class="md:col-span-7 bg-[#FFFFFF] border border-[#E2ECE6] rounded-2xl p-3.5 flex flex-col justify-between min-h-[108px]">
+                            <div>
+                                <div class="text-[11px] font-bold text-[#5F7367] mb-1">翻譯結果：</div>
+                                <div id="trans-output" class="text-lg sm:text-xl font-black text-[#1E2D24] leading-snug break-words">請輸入文字並點擊「立即翻譯」</div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-end gap-1.5 mt-3 pt-2 border-t border-[#E2ECE6]">
+                                <button onclick="speakTranslatedResult()" class="px-3 py-1.5 rounded-xl btn-cm-soft text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-volume-high"></i> 泰語朗讀
+                                </button>
+                                <button onclick="showTranslatedInModal()" class="px-3 py-1.5 rounded-xl btn-cm-secondary text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-expand"></i> 放大給店員看
+                                </button>
+                                <button onclick="copyTranslatedResult()" class="px-3 py-1.5 rounded-xl btn-cm-secondary text-xs font-bold flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> 複製
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 泰語會話卡網格 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="thai-phrases-grid"></div>
+            </div>
+
+            <!-- 隨身便利設施：附近公廁 & 藥局位置一鍵定位搜尋 -->
+            <div class="cm-card p-5 sm:p-6">
+                <div class="mb-4">
+                    <h2 class="text-lg sm:text-xl font-black text-[#1E2D24] flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center"><i class="fa-solid fa-map-pin"></i></span>
+                        附近公廁與藥局一鍵定位搜尋
+                    </h2>
+                    <p class="text-xs text-[#5F7367] mt-1">在古城、尼曼路或夜市逛街臨時需要找洗手間或買藥品？點擊下方按鈕自動開啟 Google Maps 搜尋周邊設施</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-[#F6F9F7] border border-[#E2ECE6] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-base font-black text-[#1E2D24] flex items-center gap-2">
+                                    <i class="fa-solid fa-restroom text-[#2E9E5B]"></i> 附近公廁位置 (ห้องน้ำ / Toilet)
+                                </span>
+                                <button onclick="copyText('ห้องน้ำอยู่ที่ไหน (請問洗手間在哪裡？)')" class="text-[11px] font-bold bg-[#FFFFFF] px-2.5 py-1 rounded-xl border border-[#E2ECE6] text-[#2E9E5B] hover:bg-[#E8F6EE] transition">
+                                    <i class="fa-regular fa-copy"></i> 複製泰文
+                                </button>
+                            </div>
+                            <p class="text-xs text-[#5F7367] leading-relaxed mb-3">
+                                清邁百貨公司（MAYA、Central Festival）、大型咖啡廳及寺廟周邊皆設有洗手間，寺廟或夜市公廁偶爾會收 5–10 泰銖清潔費。
+                            </p>
+                        </div>
+                        <button onclick="searchNearbyFacility('Public Toilet ห้องน้ำ')" class="w-full py-2.5 px-3 rounded-2xl btn-cm-primary text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-arrow"></i> Google Maps 搜尋附近公廁
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#F6F9F7] border border-[#E2ECE6] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-base font-black text-[#1E2D24] flex items-center gap-2">
+                                    <i class="fa-solid fa-kit-medical text-[#2E9E5B]"></i> 附近藥局位置 (ร้านขายยา / Pharmacy)
+                                </span>
+                                <button onclick="copyText('ร้านขายยา (Pharmacy)')" class="text-[11px] font-bold bg-[#FFFFFF] px-2.5 py-1 rounded-xl border border-[#E2ECE6] text-[#2E9E5B] hover:bg-[#E8F6EE] transition">
+                                    <i class="fa-regular fa-copy"></i> 複製泰文
+                                </button>
+                            </div>
+                            <p class="text-xs text-[#5F7367] leading-relaxed mb-3">
+                                清邁市區藥局（Boots、Watsons 或綠色十字招牌藥局）相當密集，購買腸胃藥、防蚊液或暈車藥都很方便。
+                            </p>
+                        </div>
+                        <button onclick="searchNearbyFacility('Pharmacy ร้านขายยา')" class="w-full py-2.5 px-3 rounded-2xl btn-cm-primary text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-location-arrow"></i> Google Maps 搜尋附近藥局
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 突發狀況緊急救援與駐泰代表處 -->
+            <div class="bg-[#FEF2F2] rounded-[24px] p-5 sm:p-6 border border-[#FECACA]">
+                <div class="mb-4">
+                    <h2 class="text-lg sm:text-xl font-black text-[#991B1B] flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-2xl bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center"><i class="fa-solid fa-phone-volume"></i></span>
+                        突發狀況緊急聯絡與駐泰代表處
+                    </h2>
+                    <p class="text-xs text-[#7F1D1D] mt-1">遇遺失護照、急病就醫或需英文/中文觀光警察協助時，可直接點擊一鍵撥號求助</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <a href="tel:1155" class="bg-[#FFFFFF] hover:bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-4 transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#DC2626]">泰國觀光警察專線</div>
+                            <div class="text-2xl font-black text-[#1E2D24] tracking-wider">1155</div>
+                            <div class="text-[11px] text-[#5F7367] mt-0.5">24H 英文/中文翻譯協助 (一般報警 191)</div>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </span>
+                    </a>
+
+                    <a href="tel:1669" class="bg-[#FFFFFF] hover:bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-4 transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#DC2626]">泰國緊急救護車</div>
+                            <div class="text-2xl font-black text-[#1E2D24] tracking-wider">1669</div>
+                            <div class="text-[11px] text-[#5F7367] mt-0.5">緊急醫療救護專線</div>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </span>
+                    </a>
+
+                    <a href="tel:1672" class="bg-[#FFFFFF] hover:bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl p-4 transition flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#2E9E5B]">泰國觀光局諮詢熱線</div>
+                            <div class="text-2xl font-black text-[#1E2D24] tracking-wider">1672</div>
+                            <div class="text-[11px] text-[#5F7367] mt-0.5">旅遊諮詢與申訴服務</div>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center text-base">
+                            <i class="fa-solid fa-headset"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- 駐泰國台北經濟文化辦事處 -->
+                <div class="bg-[#FFFFFF] border border-[#FECACA] rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B] text-[11px] font-black mb-1.5">
+                                🇹🇼 台灣駐外館處（護照遺失補辦 / 急難救助）
+                            </span>
+                            <h3 class="text-base sm:text-lg font-black text-[#1E2D24]">駐泰國台北經濟文化辦事處</h3>
+                            <p class="text-xs text-[#5F7367] mt-0.5">清邁就醫推薦：Chiangmai Ram Hospital / Bangkok Hospital Chiang Mai（支援國際保險理賠）</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a href="tel:+66-2-119-3555" class="px-3.5 py-2 rounded-2xl btn-cm-secondary text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone"></i> 辦公室 +66-2-119-3555
+                            </a>
+                            <a href="tel:+66-81-666-4006" class="px-3.5 py-2 rounded-2xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-phone-flip"></i> 24H 急難救助 +66-81-666-4006
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E2ECE6] text-xs text-[#5F7367]">
+                        <span><i class="fa-solid fa-circle-info mr-1 text-[#2E9E5B]"></i>外交部旅外國人急難救助全球免付費專線：<strong>+886-800-085-095</strong></span>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Chiangmai+Ram+Hospital" target="_blank" class="text-[#2E9E5B] hover:underline font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-hospital"></i> 導航至清邁國際醫院
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式行前打包清單 -->
+            <div class="cm-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-[#1E2D24] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center"><i class="fa-solid fa-suitcase-rolling"></i></span>
+                            清邁一月涼季行前打包檢查表
+                        </h2>
+                        <p class="text-xs text-[#5F7367] mt-1">勾選狀態會自動保存在手機中，也可自行新增攜帶物品</p>
+                    </div>
+                    <span id="checklist-progress" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47]">完成 0 / 0</span>
+                </div>
+
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="new-check-item" placeholder="新增攜帶物品（例如：薄外套、防蚊液、進寺廟長褲/披肩）..." class="flex-1 px-4 py-2.5 cm-input text-sm" onkeypress="if(event.key==='Enter') addChecklistItem()">
+                    <button onclick="addChecklistItem()" class="px-5 py-2.5 rounded-2xl btn-cm-primary text-xs font-bold">新增</button>
+                </div>
+
+                <div id="checklist-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 記帳與分帳 (BUDGET & SPLIT) ==================== -->
+        <section id="tab-budget" class="tab-content hidden space-y-6">
+            <div class="bg-gradient-to-br from-[#2E9E5B] to-[#1E6E3E] text-white rounded-[24px] p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-white/90">🌿 CHIANG MAI EXPENSE & SPLIT TRACKER</span>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-[#1E2D24] bg-white px-3 py-1 rounded-xl flex items-center gap-1">
+                            1 THB ≈ NT$
+                            <input type="number" step="0.01" id="rate-thb-twd" value="0.92" onchange="updateExchangeRate()" class="w-12 text-right font-black bg-transparent focus:outline-none">
+                        </label>
+                        <button onclick="clearExpenses()" class="text-xs font-bold text-white/80 hover:text-white transition">清空所有紀錄</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl p-4">
+                        <div class="text-xs text-white/85 font-bold mb-1">累計泰銖總支出 (THB)</div>
+                        <div class="text-3xl font-black text-white" id="total-thb">฿ 0</div>
+                    </div>
+                    <div class="bg-white text-[#1E2D24] rounded-2xl p-4">
+                        <div class="text-xs text-[#5F7367] font-bold mb-1">折合台幣約 (TWD)</div>
+                        <div class="text-3xl font-black text-[#2E9E5B]" id="total-twd">NT$ 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 旅伴管理與多人分帳結算面板 -->
+            <div class="cm-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-lg font-black text-[#1E2D24] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center"><i class="fa-solid fa-users"></i></span>
+                            旅伴分帳精算結算表
+                        </h3>
+                        <p class="text-xs text-[#5F7367] mt-0.5">新增同行旅伴後，每筆消費皆可設定「誰先付錢」與「平分對象」，自動計算結算金額</p>
+                    </div>
+                    <button onclick="copySettlementSummary()" class="px-3.5 py-2 rounded-2xl btn-cm-soft text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-regular fa-clipboard"></i> 複製分帳結算明細
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 mb-4 pb-4 border-b border-[#E2ECE6]">
+                    <div id="members-tags" class="flex flex-wrap items-center gap-1.5"></div>
+                    <div class="flex items-center gap-1.5 ml-auto">
+                        <input type="text" id="new-member-input" placeholder="新增旅伴名字..." class="w-32 sm:w-40 px-3 py-1.5 cm-input text-xs" onkeypress="if(event.key==='Enter') addTripMember()">
+                        <button onclick="addTripMember()" class="px-3.5 py-1.5 rounded-2xl btn-cm-primary text-xs font-bold">
+                            + 旅伴
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-7">
+                        <div class="text-xs font-bold text-[#5F7367] mb-2">👥 個人墊付與應分攤明細：</div>
+                        <div id="member-balances-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                    <div class="md:col-span-5 bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl p-4">
+                        <div class="text-xs font-black text-[#237E47] mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-hand-holding-dollar"></i> 最佳轉帳結算建議
+                        </div>
+                        <div id="settlement-transfers-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 新增一筆支出 -->
+            <div class="cm-card p-5 sm:p-6">
+                <h3 class="text-lg font-black text-[#1E2D24] mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-[#2E9E5B]"></i> 新增旅費支出 & 分帳設定
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">分類</label>
+                        <select id="exp-cat" class="w-full px-3 py-2.5 cm-input text-sm font-medium">
+                            <option value="美食咖啡">🍜 美食咖啡</option>
+                            <option value="包車叫車">🚕 包車叫車</option>
+                            <option value="SPA按摩">💆 SPA按摩</option>
+                            <option value="體驗門票">🐘 體驗門票</option>
+                            <option value="夜市購物">🛍️ 夜市購物</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">項目名稱</label>
+                        <input type="text" id="exp-name" placeholder="例如：考摔泰北咖哩麵 / Grab叫車" class="w-full px-3 py-2.5 cm-input text-sm">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">金額 (泰銖 THB)</label>
+                        <input type="number" id="exp-amount" placeholder="450" class="w-full px-3 py-2.5 cm-input text-sm font-bold">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">誰先付款</label>
+                        <select id="exp-payer" class="w-full px-3 py-2.5 bg-[#E8F6EE] border border-[#BFE6CE] rounded-2xl text-sm font-bold text-[#1E2D24] focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E2ECE6]">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-[#5F7367]">平分對象：</span>
+                        <div id="exp-split-checkboxes" class="flex flex-wrap items-center gap-2"></div>
+                    </div>
+                    <button onclick="addExpense()" class="w-full sm:w-auto px-6 py-2.5 rounded-2xl btn-cm-primary font-bold text-sm">
+                        <i class="fa-solid fa-plus mr-1"></i>記一筆並分帳
+                    </button>
+                </div>
+            </div>
+
+            <div class="cm-card p-5 sm:p-6">
+                <h3 class="text-lg font-black text-[#1E2D24] mb-4">消費與分帳明細紀錄</h3>
+                <div id="expense-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 清新純白 Footer -->
+    <footer class="bg-[#FFFFFF] border-t border-[#E2ECE6] mt-10 py-8 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-black text-[#1E2D24]">清邁九日慢遊 2027/01/16–01/24</div>
+                    <p class="text-xs text-[#5F7367]">願這趟泰北涼季慢旅，充滿山林微風、咖啡香氣與微笑回憶</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold">
+                <button onclick="switchMainTab('itinerary'); window.scrollTo({top:0, behavior:'smooth'})" class="px-4 py-2 rounded-2xl btn-cm-soft">
+                    回到頂部 ↑
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 互動彈出視窗區 (MODALS) ==================== -->
+
+    <!-- 1. 泰文大字卡放大展示 Modal -->
+    <div id="phrase-big-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 text-center shadow-xl">
+            <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47] text-xs font-bold mb-3">日常問候</span>
+            <p id="modal-zh" class="text-sm text-[#5F7367] font-bold mb-2">中文意思</p>
+            <div class="bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl p-5 my-3">
+                <p id="modal-target" class="text-3xl sm:text-4xl font-black text-[#1E2D24] leading-snug break-words">สวัสดีครับ/ค่ะ</p>
+            </div>
+            <p id="modal-pron" class="text-xs text-[#2E9E5B] font-bold mb-5">發音提示</p>
+            <div class="flex items-center justify-center gap-2">
+                <button onclick="speakCurrentModalThai()" class="flex-1 py-3 rounded-2xl btn-cm-soft font-bold text-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-volume-high"></i> 泰語朗讀
+                </button>
+                <button onclick="copyCurrentModalPhrase()" class="py-3 px-4 rounded-2xl btn-cm-secondary font-bold text-sm">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <button onclick="document.getElementById('phrase-big-modal').classList.add('hidden')" class="flex-1 py-3 rounded-2xl btn-cm-primary font-bold text-sm">
+                    關閉大字卡
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 新增 / 編輯「單一行程項目」Modal -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeItemModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-lg w-full p-6 my-8 shadow-xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="item-modal-title" class="text-lg font-black text-[#1E2D24]">🌿 新增行程項目</h3>
+                <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-[#EEF3F0] text-[#5F7367] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveItemForm(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-item-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">時間 *</label>
+                        <input type="text" id="edit-item-time" required placeholder="例如：10:30" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">分類標籤</label>
+                        <select id="edit-item-tag" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                            <option value="古城寺廟">古城寺廟</option>
+                            <option value="咖啡美食">咖啡美食</option>
+                            <option value="山林體驗">山林體驗</option>
+                            <option value="夜市市集">夜市市集</option>
+                            <option value="SPA按摩">SPA按摩</option>
+                            <option value="交通">交通</option>
+                            <option value="住宿">住宿</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">行程標題 *</label>
+                    <input type="text" id="edit-item-title" required placeholder="例如：素帖山雙龍寺 (Wat Phra That Doi Suthep)" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">地圖搜尋地標 (英文/泰文)</label>
+                        <input type="text" id="edit-item-map" placeholder="例如：Wat Phra That Doi Suthep" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">預估花費 / 備註</label>
+                        <input type="text" id="edit-item-cost" placeholder="例如：門票 ฿50 / 人" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">詳細說明</label>
+                    <textarea id="edit-item-desc" rows="2" placeholder="輸入景點特色、交通方式或必點推薦..." class="w-full px-3.5 py-2.5 cm-input text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">貼心小提醒 (Tip)</label>
+                    <input type="text" id="edit-item-tip" placeholder="例如：進入佛殿需脫鞋且服裝需過膝有袖" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                </div>
+
+                <!-- 照片上傳與網址區塊 -->
+                <div class="p-3.5 rounded-2xl bg-[#F6F9F7] border border-[#E2ECE6] space-y-2.5">
+                    <label class="block text-xs font-bold text-[#1E2D24]">📸 行程照片 (選填，支援手機相簿上傳或貼上圖片網址)</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="px-3.5 py-2 rounded-xl btn-cm-soft text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-solid fa-image"></i> 選擇本機 / 手機照片
+                            <input type="file" accept="image/*" onchange="handleItemPhotoUpload(event)" class="hidden">
+                        </label>
+                        <input type="text" id="edit-item-photo-url" oninput="previewItemPhotoUrl(this.value)" placeholder="或貼上圖片網址 https://..." class="flex-1 min-w-[160px] px-3 py-2 bg-[#FFFFFF] border border-[#E2ECE6] rounded-xl text-xs text-[#1E2D24] focus:outline-none">
+                    </div>
+                    <div id="item-photo-preview-box" class="hidden relative mt-2">
+                        <img id="item-photo-preview-img" src="" alt="行程照片預覽" class="w-full h-36 object-cover rounded-xl border border-[#E2ECE6]">
+                        <button type="button" onclick="clearItemPhoto()" class="absolute top-2 right-2 px-2.5 py-1 rounded-xl bg-[#1E2D24]/80 text-white text-xs font-bold">
+                            移除照片
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeItemModal()" class="px-4 py-2.5 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cm-primary text-xs font-bold">儲存行程</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. 編輯「當日日期與主題」Modal -->
+    <div id="day-meta-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDayMetaModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-black text-[#1E2D24] mb-4">✎ 編輯當日日期與主題</h3>
+            <form onsubmit="saveDayMetaForm(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">日期 *</label>
+                        <input type="text" id="edit-day-date" required placeholder="例如：01/16 (六)" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">膠囊短標題 *</label>
+                        <input type="text" id="edit-day-short-title" required placeholder="例如：抵達古城" class="w-full px-3.5 py-2.5 cm-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">當日主題標題 *</label>
+                    <input type="text" id="edit-day-title" required class="w-full px-3.5 py-2.5 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">當日行程重點簡介</label>
+                    <textarea id="edit-day-summary" rows="3" class="w-full px-3.5 py-2.5 cm-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDayMetaModal()" class="px-4 py-2.5 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl btn-cm-primary text-xs font-bold">儲存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. 編輯「旅程總覽」Modal -->
+    <div id="overview-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeOverviewModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 class="text-lg font-black text-[#1E2D24] mb-4">🌿 編輯旅程總覽資訊</h3>
+            <form onsubmit="saveOverviewForm(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">主視覺標題</label>
+                    <input type="text" id="ov-title" required class="w-full px-3.5 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">副標簡介</label>
+                    <textarea id="ov-desc" rows="2" class="w-full px-3.5 py-2 cm-input text-sm"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">旅行日期</label>
+                        <input type="text" id="ov-date" placeholder="2027/01/16 – 01/24" class="w-full px-3.5 py-2 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">旅行天數</label>
+                        <input type="text" id="ov-days" placeholder="9 天 8 夜" class="w-full px-3.5 py-2 cm-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">主要區域</label>
+                        <input type="text" id="ov-route" placeholder="清邁古城 × 尼曼路 × 湄林" class="w-full px-3.5 py-2 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">氣候 / 交通小貼士</label>
+                        <input type="text" id="ov-note" placeholder="1月涼季 15–28°C · Grab/Bolt" class="w-full px-3.5 py-2 cm-input text-sm">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeOverviewModal()" class="px-4 py-2 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cm-primary text-xs font-bold">儲存總覽</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. 新增 / 編輯「航班」Modal -->
+    <div id="flight-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeFlightModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="flight-modal-title" class="text-lg font-black text-[#1E2D24] mb-4">✈️ 編輯航班資訊</h3>
+            <form onsubmit="saveFlightForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-flight-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">航段標籤</label>
+                        <input type="text" id="edit-flight-badge" placeholder="去程 01/16 (六)" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">航空公司與班號</label>
+                        <input type="text" id="edit-flight-airline" placeholder="長榮航空 BR257" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">出發時間</label>
+                        <input type="text" id="edit-flight-dep-time" placeholder="07:25" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">出發機場</label>
+                        <input type="text" id="edit-flight-dep-airport" placeholder="TPE 桃園 T2" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">抵達時間</label>
+                        <input type="text" id="edit-flight-arr-time" placeholder="10:30" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">抵達機場</label>
+                        <input type="text" id="edit-flight-arr-airport" placeholder="CNX 清邁機場" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">備註 / 訂位代號</label>
+                    <input type="text" id="edit-flight-note" placeholder="直飛約 4 小時 · 機場至古城車程僅 15 分鐘" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFlightModal()" class="px-4 py-2 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cm-primary text-xs font-bold">儲存航班</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. 新增 / 編輯「住宿」Modal -->
+    <div id="hotel-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeHotelModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="hotel-modal-title" class="text-lg font-black text-[#1E2D24] mb-4">🏨 編輯住宿資訊</h3>
+            <form onsubmit="saveHotelForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-hotel-id">
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">住宿晚數 / 區域標籤</label>
+                    <input type="text" id="edit-hotel-nights" placeholder="01/16 – 01/19 (3晚) · 清邁古城區" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">飯店名稱 *</label>
+                    <input type="text" id="edit-hotel-name" required placeholder="清邁古城蘭納精品飯店" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">Google Maps 搜尋地標 / 地址</label>
+                    <input type="text" id="edit-hotel-map" placeholder="例如：Tha Phae Gate Chiang Mai" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">交通與入住備註</label>
+                    <textarea id="edit-hotel-desc" rows="2" placeholder="訂房編號、距離塔佩門步行距離或接送資訊..." class="w-full px-3 py-2 cm-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeHotelModal()" class="px-4 py-2 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cm-primary text-xs font-bold">儲存住宿</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. 新增 / 編輯「泰北必吃美食」Modal -->
+    <div id="food-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeFoodModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="food-modal-title" class="text-lg font-black text-[#1E2D24] mb-4">🍽️ 新增必吃美食</h3>
+            <form onsubmit="saveFoodForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-food-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">美食分類</label>
+                        <select id="edit-food-cat" class="w-full px-3 py-2 cm-input text-sm">
+                            <option value="main">泰北經典主食</option>
+                            <option value="grill">炭烤與熱炒</option>
+                            <option value="snack">夜市小吃</option>
+                            <option value="cafe">網美咖啡與泰奶</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#5F7367] mb-1">所在區域</label>
+                        <input type="text" id="edit-food-area" placeholder="古城 / 尼曼路" class="w-full px-3 py-2 cm-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">美食 / 餐廳名稱 *</label>
+                    <input type="text" id="edit-food-name" required placeholder="Khao Soi Khun Yai 奶奶泰北咖哩麵" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">預估價位</label>
+                    <input type="text" id="edit-food-price" placeholder="฿60–100" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">特色推薦說明</label>
+                    <textarea id="edit-food-desc" rows="2" placeholder="必點招牌菜色與口感描述..." class="w-full px-3 py-2 cm-input text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFoodModal()" class="px-4 py-2 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cm-primary text-xs font-bold">儲存美食</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. 新增 / 編輯「泰文會話句」Modal -->
+    <div id="phrase-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closePhraseModal()">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-md w-full p-6 shadow-xl">
+            <h3 id="phrase-modal-title" class="text-lg font-black text-[#1E2D24] mb-4">🗣️ 新增泰文會話卡</h3>
+            <form onsubmit="savePhraseForm(event)" class="space-y-3">
+                <input type="hidden" id="edit-phrase-idx">
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">情境分類</label>
+                    <input type="text" id="edit-phrase-cat" placeholder="例如：餐廳點餐 / 按摩SPA / 夜市殺價" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">中文意思 *</label>
+                    <input type="text" id="edit-phrase-zh" required placeholder="例如：不要太辣 / 請輕一點" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">泰文句子 * (支援語音朗讀)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="edit-phrase-target" required placeholder="例如：ไม่เผ็ด (Mai phet)" class="flex-1 px-3 py-2 cm-input text-sm">
+                        <button type="button" onclick="previewPhraseSpeech()" class="px-3 py-2 rounded-2xl btn-cm-soft text-xs font-bold flex items-center gap-1 shrink-0">
+                            <i class="fa-solid fa-volume-high"></i> 試聽
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#5F7367] mb-1">中文諧音 / 羅馬拼音提示</label>
+                    <input type="text" id="edit-phrase-pron" placeholder="例如：Mai phet (麥 佩)" class="w-full px-3 py-2 cm-input text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closePhraseModal()" class="px-4 py-2 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl btn-cm-primary text-xs font-bold">儲存會話卡</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. 照片全螢幕大圖預覽燈箱 -->
+    <div id="photo-lightbox" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+        <div class="max-w-3xl w-full text-center">
+            <img id="lightbox-img" src="" alt="行程大圖" class="max-h-[80vh] mx-auto rounded-3xl border-4 border-white shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-white text-sm font-bold mt-3"></p>
+        </div>
+    </div>
+
+    <!-- 10. 自訂確認對話框 (取代 confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-[#1E2D24]/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#FFFFFF] border-2 border-[#E2ECE6] rounded-[28px] max-w-sm w-full p-6 text-center shadow-xl">
+            <div class="w-12 h-12 rounded-2xl bg-[#E8F6EE] text-[#2E9E5B] flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h4 id="confirm-title" class="text-base font-black text-[#1E2D24] mb-1.5">確定執行此操作？</h4>
+            <p id="confirm-desc" class="text-xs text-[#5F7367] mb-5">此操作無法復原</p>
+            <div class="flex gap-2.5">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-2xl btn-cm-secondary text-xs font-bold">取消</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-2xl btn-cm-primary text-xs font-bold">確定執行</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部輕提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#1E2D24] text-[#FFFFFF] text-xs font-bold shadow-lg flex items-center gap-2 transition-all">
+        <span id="toast-icon">🌿</span>
+        <span id="toast-msg">提示訊息</span>
+    </div>
+
+    <script>
+        // ==================== 註冊離線 Service Worker (對應 sw_2.js) ====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        // ==================== 預設資料集 (2027/01/16 – 01/24 清邁九日慢遊) ====================
+        const defaultOverviewData = {
+            title: '清邁九日慢遊 2027/01/16–01/24',
+            desc: '一月涼季最舒服的清邁山城之旅！從古城紅磚門與雙龍寺、尼曼路設計咖啡館、友善大象保護營到週末創意市集，行程、照片、泰語會話與旅伴分帳一手掌握。',
+            date: '2027/01/16 (六) – 01/24 (日)',
+            days: '9 天 8 夜',
+            route: '清邁古城 × 尼曼路 × 素帖山 × 湄林山林',
+            note: '1月涼季 15–28°C · Grab/Bolt 叫車'
+        };
+
+        const defaultItineraryData = [
+            {
+                day: 1,
+                date: '01/16 (六)',
+                shortTitle: '抵達古城',
+                title: 'Day 1｜抵達清邁・塔佩門・週六南門夜市',
+                summary: '直飛抵達清邁機場後前往古城飯店入住，傍晚散步塔佩門餵鴿子拍照，晚上大逛一週只有一次的週六南門夜市！',
+                items: [
+                    { id: 'cm-d1-1', time: '10:30', tag: '交通', title: '抵達清邁國際機場 (CNX) ➔ 前往古城飯店', mapQuery: 'Chiang Mai International Airport', cost: 'Grab / Bolt 約 ฿150', desc: '領取行李並於機場兌換少量泰銖（市區 SuperRich 匯率更佳），使用 Grab 或 Bolt 叫車僅需 15 分鐘即達古城區。', tip: '建議在台灣先綁定好 Grab 與 Bolt 信用卡，在清邁叫車超便宜又方便。', photo: '' },
+                    { id: 'cm-d1-2', time: '13:00', tag: '咖啡美食', title: '發清海南雞飯 / 鳳飛飛豬腳飯 & 古城咖啡', mapQuery: 'Kiat Ocha Chiang Mai', cost: '฿60–120 / 人', desc: '品嚐清邁老字號發清海南雞飯與沙嗲串，飯後找間古城庭院咖啡廳喝杯冰拿鐵歇歇腳。', tip: '一月清邁白天陽光溫暖、微風涼爽，坐在戶外庭院超級舒服。', photo: '' },
+                    { id: 'cm-d1-3', time: '16:30', tag: '古城寺廟', title: '塔佩門 (Tha Phae Gate) 紅磚古城牆散步', mapQuery: 'Tha Phae Gate Chiang Mai', cost: '免費參觀', desc: '清邁最經典地標！夕陽斜照在百年紅磚城牆上光影絕美，護城河畔充滿悠閒慢活氣息。', tip: '黃昏時段光線最柔和，隨手拍都像明信片。', photo: '' },
+                    { id: 'cm-d1-4', time: '18:30', tag: '夜市市集', title: '週六南門夜市 (Wua Lai Walking Street)', mapQuery: 'Wua Lai Walking Street', cost: '自由小吃購物', desc: '週六限定大型步行夜市！滿滿手工銀飾、木雕文創與烤肉串、芒果糯米飯、泰式奶茶。', tip: '夜市人潮較多，隨身包包建議背在胸前並準備小面額泰銖鈔票。', photo: '' }
+                ]
+            },
+            {
+                day: 2,
+                date: '01/17 (日)',
+                shortTitle: '寺廟・週日夜市',
+                title: 'Day 2｜契迪龍寺・帕辛寺・泰式按摩・週日大夜市',
+                summary: '上午走訪清邁古城兩大古剎，下午享受道地蘭納泰式按摩，晚上迎接全泰國規模最大的週日塔佩門夜市！',
+                items: [
+                    { id: 'cm-d2-1', time: '09:30', tag: '古城寺廟', title: '契迪龍寺 (Wat Chedi Luang) & 帕辛寺 (Wat Phra Singh)', mapQuery: 'Wat Chedi Luang Chiang Mai', cost: '門票 ฿50 / 人', desc: '仰望擁有六百年歷史的宏偉蘭納大佛塔遺蹟，接著步行至金碧輝煌的帕辛寺感受清邁佛教文化。', tip: '進入寺廟需穿著過膝長褲或長裙、上衣需有袖，現場亦可租借沙龍。', photo: '' },
+                    { id: 'cm-d2-2', time: '12:30', tag: '咖啡美食', title: 'Huen Phen 泰北傳統料理午餐', mapQuery: 'Huen Phen Chiang Mai', cost: '฿150–250 / 人', desc: '隱身在古董庭園裡的泰北菜名店，必點泰北咖哩麵 (Khao Soi)、炸豬皮配青辣椒醬與泰北香腸。', tip: '午餐時段人氣很高，建議 12:00 前抵達較不用久候。', photo: '' },
+                    { id: 'cm-d2-3', time: '15:00', tag: 'SPA按摩', title: '清邁女子監獄按摩 / Fah Lanna Spa 放鬆體驗', mapQuery: 'Fah Lanna Spa Old City', cost: '฿300–1,200 / 人', desc: '走了一上午安排 2 小時正宗泰式古法按摩或草藥球熱敷，徹底舒緩肩頸與雙腿疲勞。', tip: '高級 Spa 館建議提前於官網或 Klook 預約，按摩後別忘了給 ฿50–100 小費喔！', photo: '' },
+                    { id: 'cm-d2-4', time: '18:00', tag: '夜市市集', title: '清邁週日夜市 (Sunday Night Market)', mapQuery: 'Sunday Walking Street Chiang Mai', cost: '自由購物美食', desc: '從塔佩門一路延伸貫穿整座古城的超大型週末市集，手作香氛、大象褲、藤編包與街頭藝人表演應有盡有。', tip: '週日夜市規模非常大，看到喜歡的文創小物就可以直接下手，回頭很難找回同一攤。', photo: '' }
+                ]
+            },
+            {
+                day: 3,
+                date: '01/18 (一)',
+                shortTitle: '素帖山雙龍寺',
+                title: 'Day 3｜素帖山雙龍寺・悟孟寺森林秘境・尼曼路',
+                summary: '上午包車登上素帖山俯瞰整座清邁盆地，午後走訪森林洞穴古寺悟孟寺，傍晚入住文青設計感十足的尼曼區。',
+                items: [
+                    { id: 'cm-d3-1', time: '09:00', tag: '古城寺廟', title: '素帖山雙龍寺 (Wat Phra That Doi Suthep)', mapQuery: 'Wat Phra That Doi Suthep', cost: '門票 ฿50 (含纜車)', desc: '清邁最具代表性的山頂聖地，金光閃閃的舍利佛塔在藍天下耀眼奪目，觀景台可俯瞰清邁全景。', tip: '一月素帖山氣溫約 14–18°C 偏涼，上山務必攜帶防風薄外套。', photo: '' },
+                    { id: 'cm-d3-2', time: '13:30', tag: '古城寺廟', title: '悟孟寺 (Wat Umong) 森林隧道古寺', mapQuery: 'Wat Umong Chiang Mai', cost: '門票 ฿20 / 人', desc: '隱身在靜謐樹林中的七百年古寺，擁有獨特磚砌地下冥想隧道與長滿青苔的佛塔，氛圍清幽療癒。', tip: '寺內湖畔有許多鸽子與魚群，是放慢腳步散心拍照的絕佳秘境。', photo: '' },
+                    { id: 'cm-d3-3', time: '16:00', tag: '咖啡美食', title: '尼曼一號 (One Nimman) & 尼曼路巷弄咖啡巡禮', mapQuery: 'One Nimman Chiang Mai', cost: '฿150–300 / 人', desc: '歐風紅磚廣場集結泰國設計師品牌與選物店，接著鑽進尼曼路巷弄品嚐冠軍拉花咖啡 Ristr8to。', tip: '尼曼區夜晚非常安全熱鬧，有很多質感餐酒館與現場駐唱。', photo: '' }
+                ]
+            },
+            {
+                day: 4,
+                date: '01/19 (二)',
+                shortTitle: '大象保護營',
+                title: 'Day 4｜友善大象保護營一日體驗・與大象森林漫步',
+                summary: '參加無騎乘、零虐待的道德大象保護營，親手幫大象準備天然維他命球、陪牠們在溪谷散步並共進泥巴浴。',
+                items: [
+                    { id: 'cm-d4-1', time: '08:30', tag: '山林體驗', title: '友善大象保護營 (Elephant Nature Park / 認證保護營)', mapQuery: 'Elephant Nature Park Chiang Mai', cost: '一日/半日行程含接送', desc: '換上保護營提供的傳統克倫族服飾，學習大象保育知識、親手餵食香蕉與甘蔗，陪大象在森林溪水邊散步戲水。', tip: '請攜帶換洗衣物、涼鞋或拖鞋、防曬乳與防蚊液，並選擇不提供騎乘的認證園區。', photo: '' },
+                    { id: 'cm-d4-2', time: '17:30', tag: '咖啡美食', title: '尼曼路烤肉 / 泰北陶鍋小火鍋 (Jim Jum)', mapQuery: 'Nimmanhaemin Road Chiang Mai', cost: '฿250–400 / 人', desc: '返回市區梳洗後，晚餐品嚐充滿香茅與南薑香氣的泰式陶鍋小火鍋，暖胃又清爽。', tip: '晚上可以順道逛逛 MAYA 購物中心頂樓觀景台欣賞夜景。', photo: '' }
+                ]
+            },
+            {
+                day: 5,
+                date: '01/20 (三)',
+                shortTitle: '泰式料理教室',
+                title: 'Day 5｜傳統市場採買・泰式料理烹飪教室體驗',
+                summary: '跟著幽默風趣的泰國主廚逛在地早市認識香茅、檸檬葉與南薑，親手烹調冬蔭功湯、泰式炒河粉與芒果糯米飯！',
+                items: [
+                    { id: 'cm-d5-1', time: '09:00', tag: '山林體驗', title: '有機農場泰式烹飪教室 (Thai Cooking Class)', mapQuery: 'Grandma Home Cooking School Chiang Mai', cost: '約 ฿1,000–1,400 / 人', desc: '從傳統市場採買開始，接著到風景如畫的有機香草花園自己現採香料，一人一灶做出 4–5 道道地泰菜！', tip: '早餐不要吃太飽，因為中午會吃掉自己煮的滿滿一桌大餐喔！', photo: '' },
+                    { id: 'cm-d5-2', time: '15:30', tag: '咖啡美食', title: 'No.39 Cafe 森林湖畔木屋咖啡廳', mapQuery: 'No.39 Cafe Chiang Mai', cost: '฿100–200 / 人', desc: '在藍綠色湖泊與木屋滑梯旁享受午後時光，聽著現場輕鬆音樂喝杯泰式奶茶或冰美式。', tip: '下午三點後陽光斜射在湖面上拍照最夢幻。', photo: '' }
+                ]
+            },
+            {
+                day: 6,
+                date: '01/21 (四)',
+                shortTitle: '茵他儂國家公園',
+                title: 'Day 6｜茵他儂山國家公園・帝后雙塔・雲海瀑布',
+                summary: '包車前往泰國最高峰茵他儂山，漫步雲霧繚繞的國王皇后雙塔花園、安卡自然步道與壯觀瓦吉拉坦瀑布。',
+                items: [
+                    { id: 'cm-d6-1', time: '08:00', tag: '山林體驗', title: '茵他儂山國家公園 & 國王皇后雙塔 (King & Queen Pagodas)', mapQuery: 'Doi Inthanon National Park', cost: '包車一日遊 / 門票 ฿300', desc: '登上海拔 2,565 公尺的泰國最高峰，欣賞對稱矗立於雲海花海之間的雙塔與壯闊山景。', tip: '一月茵他儂山頂清晨與上午氣溫僅約 8–14°C，請務必攜帶保暖外套！', photo: '' },
+                    { id: 'cm-d6-2', time: '13:30', tag: '山林體驗', title: '瓦吉拉坦瀑布 (Wachirathan Waterfall) & 克倫族手沖咖啡村', mapQuery: 'Wachirathan Waterfall', cost: '฿60–100 / 人', desc: '感受水氣磅礴的巨型瀑布與陽光折射出的彩虹，下山途經泰北咖啡產區品嚐現烘手沖咖啡。', tip: '瀑布水霧較大，相機與手機記得做好簡單防潑水保護。', photo: '' }
+                ]
+            },
+            {
+                day: 7,
+                date: '01/22 (五)',
+                shortTitle: '湄林山林・藝術村',
+                title: 'Day 7｜Baan Kang Wat 藝術村・湄林梯田咖啡',
+                summary: '上午造訪充滿手作溫度的森林藝術家聚落 Baan Kang Wat，下午前往湄林山谷品嚐懸空梯田咖啡並體驗叢林飛索或卡丁車。',
+                items: [
+                    { id: 'cm-d7-1', time: '10:30', tag: '夜市市集', title: 'Baan Kang Wat 森林手作藝術村', mapQuery: 'Baan Kang Wat Chiang Mai', cost: '免費入場', desc: '由多位清邁藝術家共同打造的木屋文創村落，有陶藝工作坊、手繪明信片、雜貨鋪與美味抹茶甜點店。', tip: '每週二至週日開放，上午 10:30 後店家陸續開門人潮最舒適。', photo: '' },
+                    { id: 'cm-d7-2', time: '14:00', tag: '咖啡美食', title: '湄林山谷梯田咖啡廳 (Pong Yaeng / Chom Cafe 苔蘚森林)', mapQuery: 'Chom Cafe and Restaurant Chiang Mai', cost: '฿150–300 / 人', desc: '走進宛如愛麗絲夢遊仙境的熱帶雨林噴霧花園咖啡廳，享受被綠意與水霧包圍的療癒下午茶。', tip: '想在噴霧花園拍無人空景，建議避開正午用餐尖峰時段。', photo: '' }
+                ]
+            },
+            {
+                day: 8,
+                date: '01/23 (六)',
+                shortTitle: '真心市集・瓦洛洛',
+                title: 'Day 8｜Jing Jai Market 真心農夫文創市集・瓦洛洛採買',
+                summary: '週末限定！早起逛清邁最美的質感文創農夫市集 Jing Jai Market，下午前往瓦洛洛市場掃貨果乾伴手禮，晚上享受告別 SPA。',
+                items: [
+                    { id: 'cm-d8-1', time: '08:30', tag: '夜市市集', title: 'Jing Jai Market (JJ Market) 週末有機農夫與手作市集', mapQuery: 'Jing Jai Market Chiang Mai', cost: '自由購物早午餐', desc: '清邁質感最高的週末早市！綠樹成蔭的園區集結棉麻服飾、手作藤編、插畫小物與現烤可頌咖啡。', tip: '市集僅在週六、週日上午 06:30–13:00 營業，建議 08:30–09:30 抵達最涼爽好逛。', photo: '' },
+                    { id: 'cm-d8-2', time: '13:30', tag: '夜市市集', title: '瓦洛洛市場 (Warorot Market) & 萍河畔下午茶', mapQuery: 'Warorot Market Chiang Mai', cost: '伴手禮採買', desc: '採買芒果乾、龍眼乾、泰式手標紅茶與皇家蜂蜜，下午到萍河 (Ping River) 河畔咖啡廳悠閒看河景。', tip: '瓦洛洛市場購買果乾可適度殺價，記得檢查包裝密封性方便托運。', photo: '' },
+                    { id: 'cm-d8-3', time: '19:00', tag: 'SPA按摩', title: '清邁頂級精油芳療 SPA 告別之夜', mapQuery: 'Oasis Spa Chiang Mai', cost: '฿1,500–2,500 / 人', desc: '在蘭納庭園別墅裡享受 2 小時芳香精油按摩，為九天的清邁慢旅畫下最放鬆的句點。', tip: '許多知名 SPA 提供市區飯店免費接送服務，預約時可一併登記。', photo: '' }
+                ]
+            },
+            {
+                day: 9,
+                date: '01/24 (日)',
+                shortTitle: '滿載返家',
+                title: 'Day 9｜悠閒早午餐・前往清邁機場・滿載而歸',
+                summary: '把握最後上午品嚐早午餐或再喝一杯泰奶，整理戰利品前往清邁國際機場搭機返台，結束難忘的九日慢旅。',
+                items: [
+                    { id: 'cm-d9-1', time: '09:00', tag: '咖啡美食', title: '清邁早午餐時光 & 最後打包行李', mapQuery: 'Nimman Chiang Mai', cost: '฿150–250 / 人', desc: '在飯店享用早餐或前往附近早午餐店品嚐班尼迪克蛋與手沖咖啡，回飯店確認護照與戰利品行李。', tip: '液體類（如香氛精油、蜂蜜、超過 100ml 保養品）務必放入托運行李箱。', photo: '' },
+                    { id: 'cm-d9-2', time: '10:30', tag: '交通', title: '前往清邁國際機場 (CNX) ➔ 搭機返台', mapQuery: 'Chiang Mai International Airport', cost: 'Grab / Bolt 約 ฿150', desc: '建議於起飛前 2.5 小時抵達清邁機場辦理登機托運，免稅店還可補買最後一波泰國零食。', tip: '清邁機場距離市區很近，但仍建議預留充裕報到時間以免排隊喔！', photo: '' }
+                ]
+            }
+        ];
+
+        const defaultFlightsData = [
+            {
+                id: 'cm-fl-1',
+                badge: '去程 01/16 (六)',
+                airline: '長榮航空 BR257 / 華航 CI851',
+                depTime: '07:25',
+                depAirport: 'TPE 桃園 T2',
+                arrTime: '10:30',
+                arrAirport: 'CNX 清邁機場',
+                note: '直飛約 4 小時 · 點擊右上角鉛筆可修改實際航班與訂位代號'
+            },
+            {
+                id: 'cm-fl-2',
+                badge: '回程 01/24 (日)',
+                airline: '長榮航空 BR258 / 華航 CI852',
+                depTime: '11:30',
+                depAirport: 'CNX 清邁機場',
+                arrTime: '16:15',
+                arrAirport: 'TPE 桃園 T2',
+                note: '直飛約 3小時45分 · 建議提前 2.5 小時抵達機場'
+            }
+        ];
+
+        const defaultHotelsData = [
+            {
+                id: 'cm-ht-1',
+                nights: '01/16 – 01/19 (3晚) · 清邁古城區',
+                name: '清邁古城蘭納精品飯店 (待填實際飯店名)',
+                mapQuery: 'Tha Phae Gate Chiang Mai',
+                desc: '靠近塔佩門與週日夜市步行圈，出門就能散步逛古寺與泰式按摩店（點擊右上角編輯填入訂房編號）。'
+            },
+            {
+                id: 'cm-ht-2',
+                nights: '01/19 – 01/24 (5晚) · 尼曼路商圈',
+                name: '尼曼路設計感精品旅店 (待填實際飯店名)',
+                mapQuery: 'One Nimman Chiang Mai',
+                desc: '鄰近 One Nimman 與 MAYA 百貨，周邊充滿文青咖啡廳、按摩館與創意料理餐廳，前往機場僅 15 分鐘。'
+            }
+        ];
+
+        const defaultFoodData = [
+            { id: 'cm-f1', cat: 'main', name: 'Khao Soi 泰北咖哩金麵', area: '古城 / 尼曼路', price: '฿60–120', desc: '清邁靈魂美食！濃郁椰香咖哩湯頭搭配軟嫩雞腿，上方鋪滿酥脆炸蛋麵，擠入檸檬汁超開胃。' },
+            { id: 'cm-f2', cat: 'main', name: '發清海南雞飯 (Kiat Ocha)', area: '三王紀念碑旁', price: '฿60–90', desc: '飄香數十年的清邁老店，雞肉鮮嫩搭配雞油香飯與秘製薑末辣醬，沙嗲烤肉串也必點。' },
+            { id: 'cm-f3', cat: 'main', name: '鳳飛飛豬腳飯 (Khao Kha Mu)', area: '北門 Chang Phuak', price: '฿50–80', desc: '戴著牛仔帽的老闆娘招牌攤位，滷得入口即化的膠質豬腳配上酸菜與半熟溏心蛋。' },
+            { id: 'cm-f4', cat: 'grill', name: 'Sai Ua 泰北香草烤香腸', area: '夜市 / 瓦洛洛市場', price: '฿40–80', desc: '加入檸檬葉、香茅、南薑與紅咖哩調味的泰北特色香腸，香氣濃郁超適合配糯米飯。' },
+            { id: 'cm-f5', cat: 'grill', name: 'SP Chicken 泰式炭烤半雞', area: '古城帕辛寺旁', price: '฿120–220', desc: '外皮烤得金黃焦香、肉汁鎖在裡面的旋轉炭烤雞，搭配青木瓜沙拉與糯米飯絕配。' },
+            { id: 'cm-f6', cat: 'snack', name: '芒果糯米飯 (Mango Sticky Rice)', area: '各大夜市', price: '฿60–100', desc: '香甜多汁的泰國金煌芒果搭配溫熱椰漿糯米飯，淋上鹹甜椰奶醬汁與脆綠豆仁。' },
+            { id: 'cm-f7', cat: 'snack', name: '香蕉煎餅 (Roti)', area: '夜市路邊攤', price: '฿35–60', desc: '現桿餅皮煎至酥脆包入新鮮香蕉片，淋上煉乳與巧克力醬的罪惡國民甜點。' },
+            { id: 'cm-f8', cat: 'cafe', name: 'Ristr8to 冠軍拉花咖啡', area: '尼曼路', price: '฿95–150', desc: '世界拉花冠軍開設的尼曼路名店，撒旦拿鐵與骷髏杯特調咖啡香氣厚實又好拍。' },
+            { id: 'cm-f9', cat: 'cafe', name: '手標牌泰式奶茶 (ChaTraMue)', area: 'MAYA / One Nimman', price: '฿45–65', desc: '來泰國每天必喝一杯的經典橙紅色泰奶，建議點「少冰、微糖 (30% sweet)」最剛好。' },
+            { id: 'cm-f10', cat: 'grill', name: '泰北陶鍋小火鍋 (Jim Jum)', area: '尼曼路 / 護城河畔', price: '฿200–350', desc: '用傳統紅陶鍋熬煮香茅、九層塔與南薑清湯，涮入醃漬豬肉片與新鮮時蔬清爽無負擔。' }
+        ];
+
+        const defaultThaiPhrases = [
+            { cat: '日常問候', zh: '你好 / 謝謝', target: 'สวัสดี / ขอบคุณ (Sawasdee / Khob khun)', pron: '男生句尾加 Khrap (卡)，女生加 Kha (咖)' },
+            { cat: '餐廳點餐', zh: '請不要加辣 / 小辣就好', target: 'ไม่เผ็ด / เผ็ดนิดหน่อย', pron: 'Mai phet (麥 佩) / Phet nid noi' },
+            { cat: '餐廳點餐', zh: '請不要放香菜', target: 'ไม่ใส่ผักชี', pron: 'Mai sai phak chi (麥 賽 帕奇)' },
+            { cat: '飲品點餐', zh: '微糖（30%甜度）/ 少冰', target: 'หวานน้อย / น้ำแข็งน้อย', pron: 'Waan noi (萬 諾伊) / Nam khaeng noi' },
+            { cat: '按摩SPA', zh: '請輕一點 / 力道剛剛好', target: 'เบาๆ หน่อย / กำลังดี', pron: 'Bao bao noi (包包 諾伊) / Kamlang di' },
+            { cat: '購物殺價', zh: '這個多少錢？可以算便宜一點嗎？', target: 'ราคาเท่าไหร่? ลดได้ไหม?', pron: 'Rakha thao rai? Lot dai mai?' },
+            { cat: '餐廳結帳', zh: '請幫我買單（結帳）', target: 'เก็บเงินด้วย / เช็คบิล', pron: 'Kep ngoen duay / Check bill' },
+            { cat: '交通問路', zh: '請問洗手間在哪裡？', target: 'ห้องน้ำอยู่ที่ไหน?', pron: 'Hong nam yu thi nai? (宏南 อยู่ที่ไหน)' }
+        ];
+
+        const defaultChecklist = [
+            { id: 'cm-c1', text: '護照正本（確認效期 6 個月以上）', done: false },
+            { id: 'cm-c2', text: '泰國電子入境卡 / 免簽最新入境規定確認', done: false },
+            { id: 'cm-c3', text: '泰國 eSIM / 實體網卡開通', done: false },
+            { id: 'cm-c4', text: '手機下載 Grab、Bolt 叫車與 Google Maps', done: false },
+            { id: 'cm-c5', text: '泰銖現金與少量美金/台幣備用（超商換零錢付小費）', done: false },
+            { id: 'cm-c6', text: '薄外套 / 針織衫（1月清邁早晚及素帖山約 12–18°C 微涼）', done: false },
+            { id: 'cm-c7', text: '過膝長褲或長裙（進入古城寺廟與雙龍寺必備）', done: false },
+            { id: 'cm-c8', text: '防曬乳、太陽眼鏡、防蚊液與個人腸胃藥', done: false }
+        ];
+
+        // ==================== 狀態管理 (獨立 localStorage Key: chiangmai2027_v2_) ====================
+        let overviewData = JSON.parse(localStorage.getItem('chiangmai2027_v2_overview')) || defaultOverviewData;
+        let itineraryData = JSON.parse(localStorage.getItem('chiangmai2027_v2_itinerary')) || defaultItineraryData;
+        let flightsData = JSON.parse(localStorage.getItem('chiangmai2027_v2_flights')) || defaultFlightsData;
+        let hotelsData = JSON.parse(localStorage.getItem('chiangmai2027_v2_hotels')) || defaultHotelsData;
+        let foodData = JSON.parse(localStorage.getItem('chiangmai2027_v2_foods')) || defaultFoodData;
+        let triedFoods = JSON.parse(localStorage.getItem('chiangmai2027_v2_triedFoods')) || [];
+        let thaiPhrases = JSON.parse(localStorage.getItem('chiangmai2027_v2_phrases')) || defaultThaiPhrases;
+        let checklist = JSON.parse(localStorage.getItem('chiangmai2027_v2_checklist')) || defaultChecklist;
+        let galleryPhotos = JSON.parse(localStorage.getItem('chiangmai2027_v2_gallery')) || [];
+        let tripMembers = JSON.parse(localStorage.getItem('chiangmai2027_v2_members')) || ['我', '旅伴A'];
+        let expenses = JSON.parse(localStorage.getItem('chiangmai2027_v2_expenses')) || [];
+        let thbToTwdRate = parseFloat(localStorage.getItem('chiangmai2027_v2_rate')) || 0.92;
+
+        let currentDay = 1;
+        let currentFoodCat = 'all';
+        let currentModalPhraseText = '';
+        let tempUploadedPhotoBase64 = '';
+
+        // ==================== 通用工具函式 ====================
+        function showToast(msg, isWarn = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msgEl = document.getElementById('toast-msg');
+            icon.textContent = isWarn ? '⚠️' : '🌿';
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function copyText(text) {
+            const host = document.querySelector('#phrase-big-modal:not(.hidden)') || document.body;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            textarea.style.opacity = '0';
+            host.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(`已複製：${text.length > 20 ? text.slice(0, 20) + '...' : text}`);
+            } catch (e) {
+                showToast('複製失敗，請長按文字手動複製', true);
+            }
+            host.removeChild(textarea);
+        }
+
+        function convertFromTHB() {
+            const thb = parseFloat(document.getElementById('quick-thb').value) || 0;
+            const twd = Math.round(thb * thbToTwdRate);
+            document.getElementById('quick-twd').textContent = twd.toLocaleString();
+        }
+
+        function updateExchangeRate() {
+            const val = parseFloat(document.getElementById('rate-thb-twd').value);
+            if (!isNaN(val) && val > 0) {
+                thbToTwdRate = val;
+                localStorage.setItem('chiangmai2027_v2_rate', String(thbToTwdRate));
+                convertFromTHB();
+                renderExpenses();
+                showToast(`已更新匯率：1 THB ≈ NT$ ${thbToTwdRate}`);
+            }
+        }
+
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const targetSection = document.getElementById(`tab-${tabName}`);
+            const targetBtn = document.getElementById(`nav-${tabName}`);
+            if (targetSection) targetSection.classList.remove('hidden');
+            if (targetBtn) targetBtn.classList.add('active');
+        }
+
+        // 自訂確認對話框
+        let confirmCallback = null;
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        // ==================== 旅程總覽渲染與編輯 ====================
+        function renderOverview() {
+            document.getElementById('hero-title').textContent = overviewData.title;
+            document.getElementById('hero-desc').textContent = overviewData.desc;
+            document.getElementById('header-subtitle').textContent = `CHIANG MAI · ${overviewData.days}`;
+            document.getElementById('overview-pills').innerHTML = `
+                <span class="px-3 py-1.5 rounded-2xl bg-white text-[#1E2D24] shadow-2xs">📅 ${overviewData.date}</span>
+                <span class="px-3 py-1.5 rounded-2xl bg-white/15 border border-white/25 text-white">⏳ ${overviewData.days}</span>
+                <span class="px-3 py-1.5 rounded-2xl bg-white/15 border border-white/25 text-white">🗺️ ${overviewData.route}</span>
+                <span class="px-3 py-1.5 rounded-2xl bg-white/15 border border-white/25 text-white">🌤️ ${overviewData.note}</span>
+            `;
+        }
+
+        function openEditOverviewModal() {
+            document.getElementById('ov-title').value = overviewData.title;
+            document.getElementById('ov-desc').value = overviewData.desc;
+            document.getElementById('ov-date').value = overviewData.date;
+            document.getElementById('ov-days').value = overviewData.days;
+            document.getElementById('ov-route').value = overviewData.route;
+            document.getElementById('ov-note').value = overviewData.note;
+            document.getElementById('overview-modal').classList.remove('hidden');
+        }
+        function closeOverviewModal() { document.getElementById('overview-modal').classList.add('hidden'); }
+        function saveOverviewForm(e) {
+            e.preventDefault();
+            overviewData = {
+                title: document.getElementById('ov-title').value.trim(),
+                desc: document.getElementById('ov-desc').value.trim(),
+                date: document.getElementById('ov-date').value.trim(),
+                days: document.getElementById('ov-days').value.trim(),
+                route: document.getElementById('ov-route').value.trim(),
+                note: document.getElementById('ov-note').value.trim()
+            };
+            localStorage.setItem('chiangmai2027_v2_overview', JSON.stringify(overviewData));
+            renderOverview();
+            closeOverviewModal();
+            showToast('已更新旅程總覽資訊 🌿');
+        }
+
+        // ==================== 1. 每日行程渲染與自由編輯 ====================
+        function saveItineraryToStorage() {
+            localStorage.setItem('chiangmai2027_v2_itinerary', JSON.stringify(itineraryData));
+        }
+
+        function renderDaySelector() {
+            const navBtn = document.getElementById('nav-itinerary');
+            if (navBtn) {
+                const textNode = Array.from(navBtn.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+                if (textNode) textNode.textContent = ` 每日行程 (${itineraryData.length}天)`;
+            }
+            const container = document.getElementById('day-selector');
+            container.innerHTML = itineraryData.map(d => `
+                <div class="day-pill shrink-0 px-3.5 py-2 rounded-2xl flex items-center gap-2 cursor-pointer ${d.day === currentDay ? 'active' : ''}" onclick="selectDay(${d.day})">
+                    <div class="text-left">
+                        <div class="text-[11px] font-bold opacity-80">Day ${d.day} · ${d.date}</div>
+                        <div class="text-xs sm:text-sm font-black">${d.shortTitle}</div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); selectDay(${d.day}); openEditDayMetaModal();" class="day-edit-btn p-1.5 rounded-xl hover:bg-[#E8F6EE] text-[#2E9E5B] transition" title="編輯 Day ${d.day} 日期與標題">
+                        <i class="fa-solid fa-pen text-[11px]"></i>
+                    </button>
+                </div>
+            `).join('') + `
+                <button type="button" onclick="addNewTripDay()" class="shrink-0 px-3.5 py-2.5 rounded-2xl btn-cm-secondary text-xs font-bold flex items-center gap-1 border border-dashed border-[#2E9E5B]" title="新增一天行程">
+                    <i class="fa-solid fa-plus text-[#2E9E5B]"></i> 加一天
+                </button>
+            `;
+        }
+
+        function selectDay(dayNum) {
+            currentDay = dayNum;
+            renderDaySelector();
+            renderDayContent(dayNum);
+        }
+
+        function renderDayContent(dayNum) {
+            const dayObj = itineraryData.find(d => d.day === dayNum) || itineraryData[0];
+            if (!dayObj) return;
+            currentDay = dayObj.day;
+
+            const headerCard = document.getElementById('day-header-card');
+            headerCard.innerHTML = `
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex-1 min-w-[220px]">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47] border border-[#BFE6CE] text-xs font-black mb-2">
+                            <span>Day ${dayObj.day}</span>
+                            <span>·</span>
+                            <span>${dayObj.date}</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black text-[#1E2D24] mb-1">${dayObj.title}</h3>
+                        <p class="text-xs sm:text-sm text-[#5F7367] leading-relaxed">${dayObj.summary || ''}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 no-print">
+                        <button onclick="openEditDayMetaModal()" class="px-3.5 py-2 rounded-2xl btn-cm-soft text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen"></i> 編輯日期與主題
+                        </button>
+                        ${itineraryData.length > 1 ? `
+                            <button onclick="deleteCurrentDay()" class="p-2 rounded-2xl btn-cm-secondary text-xs font-bold text-[#5F7367] hover:text-[#DC2626]" title="刪除這一天">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            const timeline = document.getElementById('itinerary-timeline');
+            if (!dayObj.items || dayObj.items.length === 0) {
+                timeline.innerHTML = `
+                    <div class="cm-card p-8 text-center">
+                        <p class="text-sm font-bold text-[#5F7367] mb-3">這一天還沒有安排行程喔</p>
+                        <button onclick="openAddItemModal()" class="px-4 py-2 rounded-2xl btn-cm-primary text-xs font-bold">
+                            <i class="fa-solid fa-plus mr-1"></i> 立即新增第一個景點
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const tagStyles = {
+                '古城寺廟': 'bg-[#FEF3C7] text-[#92400E]',
+                '咖啡美食': 'bg-[#E8F6EE] text-[#237E47]',
+                '山林體驗': 'bg-[#DCFCE7] text-[#166534]',
+                '夜市市集': 'bg-[#FCE7F3] text-[#9D174D]',
+                'SPA按摩': 'bg-[#E0F2FE] text-[#075985]',
+                '交通': 'bg-[#EEF3F0] text-[#1E2D24]',
+                '住宿': 'bg-[#F3E8FF] text-[#6B21A8]'
+            };
+
+            timeline.innerHTML = dayObj.items.map((item, idx) => `
+                <div class="cm-card p-5 relative">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-[#2E9E5B] text-white text-xs font-black tracking-wide">${item.time}</span>
+                            <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${tagStyles[item.tag] || 'bg-[#E8F6EE] text-[#237E47]'}">${item.tag}</span>
+                            ${item.cost ? `<span class="text-xs font-bold text-[#5F7367] bg-[#F6F9F7] border border-[#E2ECE6] px-2.5 py-0.5 rounded-xl">${item.cost}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1 no-print">
+                            <button onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-xl hover:bg-[#EEF3F0] text-[#5F7367] disabled:opacity-30" title="上移">
+                                <i class="fa-solid fa-arrow-up text-xs"></i>
+                            </button>
+                            <button onclick="moveItem(${idx}, 1)" ${idx === dayObj.items.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-xl hover:bg-[#EEF3F0] text-[#5F7367] disabled:opacity-30" title="下移">
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </button>
+                            <button onclick="openEditItemModal('${item.id}')" class="p-1.5 rounded-xl hover:bg-[#E8F6EE] text-[#2E9E5B]" title="編輯">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button onclick="confirmDeleteItem('${item.id}')" class="p-1.5 rounded-xl hover:bg-[#FEE2E2] text-[#DC2626]" title="刪除">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h4 class="text-base sm:text-lg font-black text-[#1E2D24] mb-1.5">${item.title}</h4>
+                    ${item.desc ? `<p class="text-xs sm:text-sm text-[#5F7367] leading-relaxed mb-3">${item.desc}</p>` : ''}
+
+                    ${item.photo ? `
+                        <div class="mb-3">
+                            <img src="${item.photo}" alt="${item.title}" onclick="openPhotoLightbox('${item.photo.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')" class="w-full h-44 sm:h-52 object-cover rounded-2xl border border-[#E2ECE6] cursor-zoom-in hover:opacity-95 transition">
+                        </div>
+                    ` : ''}
+
+                    ${item.tip ? `
+                        <div class="p-3 rounded-2xl bg-[#F6F9F7] border border-[#E2ECE6] text-xs text-[#237E47] mb-3 flex items-start gap-2">
+                            <span class="shrink-0">💡</span>
+                            <span>${item.tip}</span>
+                        </div>
+                    ` : ''}
+
+                    ${item.mapQuery ? `
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E2ECE6] no-print">
+                            <button onclick="copyText('${item.mapQuery.replace(/'/g, "\\'")}')" class="text-xs font-bold text-[#2E9E5B] hover:underline flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> 複製地標：<span>${item.mapQuery}</span>
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" class="px-3.5 py-1.5 rounded-xl btn-cm-soft text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-arrow"></i> Google Maps 導航
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function moveItem(index, direction) {
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= dayObj.items.length) return;
+            const temp = dayObj.items[index];
+            dayObj.items[index] = dayObj.items[newIndex];
+            dayObj.items[newIndex] = temp;
+            saveItineraryToStorage();
+            renderDayContent(currentDay);
+        }
+
+        function openAddItemModal() {
+            document.getElementById('item-modal-title').textContent = '🌿 新增行程項目';
+            document.getElementById('edit-item-id').value = '';
+            document.getElementById('edit-item-time').value = '';
+            document.getElementById('edit-item-tag').value = '古城寺廟';
+            document.getElementById('edit-item-title').value = '';
+            document.getElementById('edit-item-map').value = '';
+            document.getElementById('edit-item-cost').value = '';
+            document.getElementById('edit-item-desc').value = '';
+            document.getElementById('edit-item-tip').value = '';
+            clearItemPhoto();
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
+
+        function openEditItemModal(itemId) {
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            const item = dayObj?.items.find(i => i.id === itemId);
+            if (!item) return;
+            document.getElementById('item-modal-title').textContent = '✎ 編輯行程項目';
+            document.getElementById('edit-item-id').value = item.id;
+            document.getElementById('edit-item-time').value = item.time;
+            document.getElementById('edit-item-tag').value = item.tag;
+            document.getElementById('edit-item-title').value = item.title;
+            document.getElementById('edit-item-map').value = item.mapQuery || '';
+            document.getElementById('edit-item-cost').value = item.cost || '';
+            document.getElementById('edit-item-desc').value = item.desc || '';
+            document.getElementById('edit-item-tip').value = item.tip || '';
+            if (item.photo) {
+                tempUploadedPhotoBase64 = item.photo.startsWith('data:') ? item.photo : '';
+                document.getElementById('edit-item-photo-url').value = item.photo.startsWith('data:') ? '' : item.photo;
+                document.getElementById('item-photo-preview-img').src = item.photo;
+                document.getElementById('item-photo-preview-box').classList.remove('hidden');
+            } else {
+                clearItemPhoto();
+            }
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
+
+        function closeItemModal() { document.getElementById('item-modal').classList.add('hidden'); }
+
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.78));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleItemPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (base64) => {
+                tempUploadedPhotoBase64 = base64;
+                document.getElementById('edit-item-photo-url').value = '';
+                document.getElementById('item-photo-preview-img').src = base64;
+                document.getElementById('item-photo-preview-box').classList.remove('hidden');
+                showToast('照片已載入並最佳化壓縮 📸');
+            });
+            event.target.value = '';
+        }
+
+        function previewItemPhotoUrl(url) {
+            const trimmed = url.trim();
+            if (trimmed) {
+                tempUploadedPhotoBase64 = '';
+                document.getElementById('item-photo-preview-img').src = trimmed;
+                document.getElementById('item-photo-preview-box').classList.remove('hidden');
+            } else if (!tempUploadedPhotoBase64) {
+                document.getElementById('item-photo-preview-box').classList.add('hidden');
+            }
+        }
+
+        function clearItemPhoto() {
+            tempUploadedPhotoBase64 = '';
+            document.getElementById('edit-item-photo-url').value = '';
+            document.getElementById('item-photo-preview-img').src = '';
+            document.getElementById('item-photo-preview-box').classList.add('hidden');
+        }
+
+        function openPhotoLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('photo-lightbox').classList.remove('hidden');
+        }
+
+        function saveItemForm(e) {
+            e.preventDefault();
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            const id = document.getElementById('edit-item-id').value;
+            const photoUrl = document.getElementById('edit-item-photo-url').value.trim();
+            const finalPhoto = tempUploadedPhotoBase64 || photoUrl || '';
+
+            const newItem = {
+                id: id || `cm-d${currentDay}-${Date.now()}`,
+                time: document.getElementById('edit-item-time').value.trim(),
+                tag: document.getElementById('edit-item-tag').value,
+                title: document.getElementById('edit-item-title').value.trim(),
+                mapQuery: document.getElementById('edit-item-map').value.trim(),
+                cost: document.getElementById('edit-item-cost').value.trim(),
+                desc: document.getElementById('edit-item-desc').value.trim(),
+                tip: document.getElementById('edit-item-tip').value.trim(),
+                photo: finalPhoto
+            };
+
+            if (id) {
+                const idx = dayObj.items.findIndex(i => i.id === id);
+                if (idx !== -1) dayObj.items[idx] = newItem;
+            } else {
+                dayObj.items.push(newItem);
+            }
+            saveItineraryToStorage();
+            renderDayContent(currentDay);
+            closeItemModal();
+            showToast('已儲存行程項目 🌿');
+        }
+
+        function confirmDeleteItem(itemId) {
+            openConfirmModal('確定要刪除這個行程項目嗎？', '刪除後無法復原喔！', () => {
+                const dayObj = itineraryData.find(d => d.day === currentDay);
+                if (!dayObj) return;
+                dayObj.items = dayObj.items.filter(i => i.id !== itemId);
+                saveItineraryToStorage();
+                renderDayContent(currentDay);
+                showToast('已刪除該行程');
+            });
+        }
+
+        function addNewTripDay() {
+            const nextDayNum = itineraryData.length + 1;
+            itineraryData.push({
+                day: nextDayNum,
+                date: `01/${String(15 + nextDayNum).padStart(2, '0')}`,
+                shortTitle: '自由探索',
+                title: `Day ${nextDayNum}｜清邁自由探索行程`,
+                summary: '點擊右上角「編輯日期與主題」自訂這一天的主題與簡介。',
+                items: []
+            });
+            saveItineraryToStorage();
+            selectDay(nextDayNum);
+            showToast(`已新增 Day ${nextDayNum} 🌿`);
+        }
+
+        function deleteCurrentDay() {
+            if (itineraryData.length <= 1) {
+                showToast('至少需要保留一天行程喔！', true);
+                return;
+            }
+            openConfirmModal(`確定要刪除 Day ${currentDay} 嗎？`, '刪除後將自動重新編號剩餘天數。', () => {
+                itineraryData = itineraryData.filter(d => d.day !== currentDay).map((d, idx) => ({
+                    ...d,
+                    day: idx + 1
+                }));
+                saveItineraryToStorage();
+                selectDay(Math.min(currentDay, itineraryData.length));
+                showToast('已刪除該天行程');
+            });
+        }
+
+        function openEditDayMetaModal() {
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            document.getElementById('edit-day-date').value = dayObj.date || '';
+            document.getElementById('edit-day-short-title').value = dayObj.shortTitle || '';
+            document.getElementById('edit-day-title').value = dayObj.title;
+            document.getElementById('edit-day-summary').value = dayObj.summary;
+            document.getElementById('day-meta-modal').classList.remove('hidden');
+        }
+        function closeDayMetaModal() { document.getElementById('day-meta-modal').classList.add('hidden'); }
+        function saveDayMetaForm(e) {
+            e.preventDefault();
+            const dayObj = itineraryData.find(d => d.day === currentDay);
+            if (!dayObj) return;
+            dayObj.date = document.getElementById('edit-day-date').value.trim();
+            dayObj.shortTitle = document.getElementById('edit-day-short-title').value.trim();
+            dayObj.title = document.getElementById('edit-day-title').value.trim();
+            dayObj.summary = document.getElementById('edit-day-summary').value.trim();
+            saveItineraryToStorage();
+            renderDaySelector();
+            renderDayContent(currentDay);
+            closeDayMetaModal();
+            showToast('已更新當日日期與主題 ✨');
+        }
+
+        function copyItineraryAsText() {
+            let lines = [`🌿 ${overviewData.title} (${overviewData.days})`, '===================================='];
+            itineraryData.forEach(d => {
+                lines.push(`\n【${d.title}】(${d.date})`);
+                d.items.forEach(item => {
+                    lines.push(`• ${item.time} [${item.tag}] ${item.title}${item.cost ? ` (${item.cost})` : ''}`);
+                });
+            });
+            copyText(lines.join('\n'));
+            showToast('已複製完整 LINE 行程表！📋');
+        }
+
+        // 旅行照片牆
+        function handleGalleryUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                compressImageFile(file, (base64) => {
+                    galleryPhotos.unshift({ id: 'cm-gal-' + Date.now() + Math.random(), src: base64, name: file.name });
+                    localStorage.setItem('chiangmai2027_v2_gallery', JSON.stringify(galleryPhotos));
+                    renderGallery();
+                    showToast('已加入清邁旅行照片牆 📸');
+                });
+            });
+            event.target.value = '';
+        }
+
+        function deleteGalleryPhoto(id) {
+            galleryPhotos = galleryPhotos.filter(p => p.id !== id);
+            localStorage.setItem('chiangmai2027_v2_gallery', JSON.stringify(galleryPhotos));
+            renderGallery();
+            showToast('已移除照片');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            if (galleryPhotos.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#5F7367] bg-[#F6F9F7] rounded-2xl border border-dashed border-[#E2ECE6]">
+                    尚未上傳旅行照片，點擊右上角「上傳照片」收藏塔佩門、雙龍寺與大象保護營美照
+                </div>`;
+                return;
+            }
+            grid.innerHTML = galleryPhotos.map(p => `
+                <div class="relative group rounded-2xl overflow-hidden border border-[#E2ECE6] aspect-square bg-[#F6F9F7]">
+                    <img src="${p.src}" alt="${p.name || '清邁旅行照片'}" onclick="openPhotoLightbox('${p.src}', '${(p.name || '清邁旅行照片').replace(/'/g, "\\'")}')" class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition duration-200">
+                    <button onclick="deleteGalleryPhoto('${p.id}')" class="no-print absolute top-2 right-2 w-7 h-7 rounded-full bg-[#1E2D24]/80 text-white text-xs flex items-center justify-center opacity-90 hover:opacity-100" title="刪除照片">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function resetAllToDefault() {
+            openConfirmModal('確定要重置為預設清邁行程嗎？', '這將會恢復預設的 9 天清邁行程、航班、住宿、美食與泰語會話卡。', () => {
+                overviewData = JSON.parse(JSON.stringify(defaultOverviewData));
+                itineraryData = JSON.parse(JSON.stringify(defaultItineraryData));
+                flightsData = JSON.parse(JSON.stringify(defaultFlightsData));
+                hotelsData = JSON.parse(JSON.stringify(defaultHotelsData));
+                foodData = JSON.parse(JSON.stringify(defaultFoodData));
+                thaiPhrases = JSON.parse(JSON.stringify(defaultThaiPhrases));
+                localStorage.setItem('chiangmai2027_v2_overview', JSON.stringify(overviewData));
+                localStorage.setItem('chiangmai2027_v2_itinerary', JSON.stringify(itineraryData));
+                localStorage.setItem('chiangmai2027_v2_flights', JSON.stringify(flightsData));
+                localStorage.setItem('chiangmai2027_v2_hotels', JSON.stringify(hotelsData));
+                localStorage.setItem('chiangmai2027_v2_foods', JSON.stringify(foodData));
+                localStorage.setItem('chiangmai2027_v2_phrases', JSON.stringify(thaiPhrases));
+                renderOverview();
+                selectDay(1);
+                renderFlights();
+                renderHotels();
+                renderFoodGrid();
+                renderThaiPhrases();
+                showToast('已恢復為預設清邁行程內容 🌿');
+            });
+        }
+
+        // ==================== 2. 航班與住宿自由編輯 ====================
+        function renderFlights() {
+            const container = document.getElementById('flights-container');
+            container.innerHTML = flightsData.map(fl => `
+                <div class="bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl p-5 relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47] border border-[#BFE6CE] text-xs font-black">${fl.badge}</span>
+                        <div class="flex items-center gap-1">
+                            <span class="text-xs font-bold text-[#1E2D24] mr-1">${fl.airline}</span>
+                            <button onclick="openEditFlightModal('${fl.id}')" class="p-1.5 rounded-xl hover:bg-[#E8F6EE] text-[#2E9E5B]" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                            <button onclick="confirmDeleteFlight('${fl.id}')" class="p-1.5 rounded-xl hover:bg-[#FEE2E2] text-[#DC2626]" title="刪除"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 my-3 bg-[#FFFFFF] border border-[#E2ECE6] rounded-2xl p-3.5">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-[#1E2D24]">${fl.depTime}</div>
+                            <div class="text-xs font-bold text-[#5F7367]">${fl.depAirport}</div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center px-2">
+                            <span class="text-[10px] font-bold text-[#5F7367] mb-1">直飛航段</span>
+                            <div class="w-full flex items-center gap-1 text-[#2E9E5B]">
+                                <div class="h-[1.5px] flex-1 bg-[#BFE6CE]"></div>
+                                <i class="fa-solid fa-plane text-xs"></i>
+                                <div class="h-[1.5px] flex-1 bg-[#BFE6CE]"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xl sm:text-2xl font-black text-[#1E2D24]">${fl.arrTime}</div>
+                            <div class="text-xs font-bold text-[#5F7367]">${fl.arrAirport}</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#5F7367] font-medium"><i class="fa-solid fa-circle-info mr-1 text-[#2E9E5B]"></i>${fl.note}</p>
+                </div>
+            `).join('');
+        }
+
+        function openAddFlightModal() {
+            document.getElementById('flight-modal-title').textContent = '✈️ 新增航班資訊';
+            document.getElementById('edit-flight-id').value = '';
+            document.getElementById('edit-flight-badge').value = '';
+            document.getElementById('edit-flight-airline').value = '';
+            document.getElementById('edit-flight-dep-time').value = '';
+            document.getElementById('edit-flight-dep-airport').value = '';
+            document.getElementById('edit-flight-arr-time').value = '';
+            document.getElementById('edit-flight-arr-airport').value = '';
+            document.getElementById('edit-flight-note').value = '';
+            document.getElementById('flight-modal').classList.remove('hidden');
+        }
+        function openEditFlightModal(id) {
+            const fl = flightsData.find(f => f.id === id);
+            if (!fl) return;
+            document.getElementById('flight-modal-title').textContent = '✎ 編輯航班資訊';
+            document.getElementById('edit-flight-id').value = fl.id;
+            document.getElementById('edit-flight-badge').value = fl.badge;
+            document.getElementById('edit-flight-airline').value = fl.airline;
+            document.getElementById('edit-flight-dep-time').value = fl.depTime;
+            document.getElementById('edit-flight-dep-airport').value = fl.depAirport;
+            document.getElementById('edit-flight-arr-time').value = fl.arrTime;
+            document.getElementById('edit-flight-arr-airport').value = fl.arrAirport;
+            document.getElementById('edit-flight-note').value = fl.note;
+            document.getElementById('flight-modal').classList.remove('hidden');
+        }
+        function closeFlightModal() { document.getElementById('flight-modal').classList.add('hidden'); }
+        function saveFlightForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-flight-id').value;
+            const obj = {
+                id: id || `cm-fl-${Date.now()}`,
+                badge: document.getElementById('edit-flight-badge').value.trim(),
+                airline: document.getElementById('edit-flight-airline').value.trim(),
+                depTime: document.getElementById('edit-flight-dep-time').value.trim(),
+                depAirport: document.getElementById('edit-flight-dep-airport').value.trim(),
+                arrTime: document.getElementById('edit-flight-arr-time').value.trim(),
+                arrAirport: document.getElementById('edit-flight-arr-airport').value.trim(),
+                note: document.getElementById('edit-flight-note').value.trim()
+            };
+            if (id) {
+                const idx = flightsData.findIndex(f => f.id === id);
+                if (idx !== -1) flightsData[idx] = obj;
+            } else {
+                flightsData.push(obj);
+            }
+            localStorage.setItem('chiangmai2027_v2_flights', JSON.stringify(flightsData));
+            renderFlights();
+            closeFlightModal();
+            showToast('已儲存航班資訊 ✈️');
+        }
+        function confirmDeleteFlight(id) {
+            openConfirmModal('確定刪除此航班卡片嗎？', '', () => {
+                flightsData = flightsData.filter(f => f.id !== id);
+                localStorage.setItem('chiangmai2027_v2_flights', JSON.stringify(flightsData));
+                renderFlights();
+                showToast('已刪除航班');
+            });
+        }
+
+        function renderHotels() {
+            const container = document.getElementById('hotels-container');
+            container.innerHTML = hotelsData.map(ht => `
+                <div class="bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47] border border-[#BFE6CE] text-xs font-black">${ht.nights}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openEditHotelModal('${ht.id}')" class="p-1.5 rounded-xl hover:bg-[#E8F6EE] text-[#2E9E5B]" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                                <button onclick="confirmDeleteHotel('${ht.id}')" class="p-1.5 rounded-xl hover:bg-[#FEE2E2] text-[#DC2626]" title="刪除"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="text-base font-black text-[#1E2D24] mb-1">${ht.name}</h3>
+                        <p class="text-xs text-[#5F7367] leading-relaxed mb-3">${ht.desc}</p>
+                    </div>
+                    ${ht.mapQuery ? `
+                        <div class="flex items-center justify-between pt-3 border-t border-[#E2ECE6]">
+                            <button onclick="copyText('${ht.mapQuery.replace(/'/g, "\\'")}')" class="text-xs font-bold text-[#2E9E5B] hover:underline flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> 複製地標 (${ht.mapQuery})
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ht.mapQuery)}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cm-soft text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-location-arrow"></i> Google Maps
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function openAddHotelModal() {
+            document.getElementById('hotel-modal-title').textContent = '🏨 新增住宿資訊';
+            document.getElementById('edit-hotel-id').value = '';
+            document.getElementById('edit-hotel-nights').value = '';
+            document.getElementById('edit-hotel-name').value = '';
+            document.getElementById('edit-hotel-map').value = '';
+            document.getElementById('edit-hotel-desc').value = '';
+            document.getElementById('hotel-modal').classList.remove('hidden');
+        }
+        function openEditHotelModal(id) {
+            const ht = hotelsData.find(h => h.id === id);
+            if (!ht) return;
+            document.getElementById('hotel-modal-title').textContent = '✎ 編輯住宿資訊';
+            document.getElementById('edit-hotel-id').value = ht.id;
+            document.getElementById('edit-hotel-nights').value = ht.nights;
+            document.getElementById('edit-hotel-name').value = ht.name;
+            document.getElementById('edit-hotel-map').value = ht.mapQuery || '';
+            document.getElementById('edit-hotel-desc').value = ht.desc;
+            document.getElementById('hotel-modal').classList.remove('hidden');
+        }
+        function closeHotelModal() { document.getElementById('hotel-modal').classList.add('hidden'); }
+        function saveHotelForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-hotel-id').value;
+            const obj = {
+                id: id || `cm-ht-${Date.now()}`,
+                nights: document.getElementById('edit-hotel-nights').value.trim(),
+                name: document.getElementById('edit-hotel-name').value.trim(),
+                mapQuery: document.getElementById('edit-hotel-map').value.trim(),
+                desc: document.getElementById('edit-hotel-desc').value.trim()
+            };
+            if (id) {
+                const idx = hotelsData.findIndex(h => h.id === id);
+                if (idx !== -1) hotelsData[idx] = obj;
+            } else {
+                hotelsData.push(obj);
+            }
+            localStorage.setItem('chiangmai2027_v2_hotels', JSON.stringify(hotelsData));
+            renderHotels();
+            closeHotelModal();
+            showToast('已儲存住宿資訊 🏨');
+        }
+        function confirmDeleteHotel(id) {
+            openConfirmModal('確定刪除此住宿卡片嗎？', '', () => {
+                hotelsData = hotelsData.filter(h => h.id !== id);
+                localStorage.setItem('chiangmai2027_v2_hotels', JSON.stringify(hotelsData));
+                renderHotels();
+                showToast('已刪除住宿');
+            });
+        }
+
+        // ==================== 3. 泰北必吃美食清單 ====================
+        function filterFood(cat) {
+            currentFoodCat = cat;
+            document.querySelectorAll('.food-cat-btn').forEach(btn => {
+                btn.classList.remove('btn-cm-primary');
+                btn.classList.add('btn-cm-secondary');
+            });
+            const activeBtn = document.getElementById(`food-cat-${cat}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('btn-cm-secondary');
+                activeBtn.classList.add('btn-cm-primary');
+            }
+            renderFoodGrid();
+        }
+
+        function toggleTriedFood(id, btnEl) {
+            if (triedFoods.includes(id)) {
+                triedFoods = triedFoods.filter(f => f !== id);
+                showToast('已取消收藏/打卡');
+            } else {
+                triedFoods.push(id);
+                if (btnEl) {
+                    btnEl.classList.remove('heart-pop');
+                    void btnEl.offsetWidth;
+                    btnEl.classList.add('heart-pop');
+                }
+                showToast('已收藏/打卡這道泰北美食！🌿');
+            }
+            localStorage.setItem('chiangmai2027_v2_triedFoods', JSON.stringify(triedFoods));
+            renderFoodGrid();
+        }
+
+        function renderFoodGrid() {
+            const grid = document.getElementById('food-grid');
+            const progressEl = document.getElementById('food-progress');
+            if (progressEl) {
+                progressEl.textContent = `已解鎖 ${triedFoods.length} / ${foodData.length} 道`;
+            }
+
+            const filtered = currentFoodCat === 'all' ? foodData : foodData.filter(f => f.cat === currentFoodCat);
+            const catLabels = { main: '🍜 泰北主食', grill: '🍗 炭烤熱炒', snack: '🥭 夜市小吃', cafe: '☕ 咖啡泰奶' };
+
+            grid.innerHTML = filtered.map(food => {
+                const isTried = triedFoods.includes(food.id);
+                return `
+                    <div class="cm-card p-5 flex flex-col justify-between ${isTried ? 'bg-[#E8F6EE]/45 border-[#2E9E5B]' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-1 rounded-xl bg-[#E8F6EE] text-[#237E47] text-[11px] font-bold">${catLabels[food.cat] || '美食'} · ${food.area}</span>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="openEditFoodModal('${food.id}')" class="p-1.5 rounded-xl hover:bg-[#EEF3F0] text-[#5F7367] hover:text-[#2E9E5B]" title="編輯"><i class="fa-solid fa-pen text-xs"></i></button>
+                                    <button onclick="confirmDeleteFood('${food.id}')" class="p-1.5 rounded-xl hover:bg-[#FEE2E2] text-[#5F7367] hover:text-[#DC2626]" title="刪除"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                    <button onclick="toggleTriedFood('${food.id}', this)" class="p-1.5 rounded-xl hover:bg-[#FEE2E2] transition" title="${isTried ? '取消打卡' : '收藏/打卡'}">
+                                        <i class="${isTried ? 'fa-solid text-[#EF4444]' : 'fa-regular text-[#5F7367]'} fa-heart text-base"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="text-base font-black text-[#1E2D24] mb-1">${food.name}</h3>
+                            <p class="text-xs text-[#5F7367] leading-relaxed mb-3">${food.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-[#E2ECE6]">
+                            <span class="text-xs font-black text-[#2E9E5B]">約 ${food.price}</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Chiang Mai ' + food.name)}" target="_blank" class="px-3 py-1.5 rounded-xl btn-cm-soft text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-location-arrow"></i> 搜尋餐廳
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddFoodModal() {
+            document.getElementById('food-modal-title').textContent = '🍽️ 新增必吃美食';
+            document.getElementById('edit-food-id').value = '';
+            document.getElementById('edit-food-cat').value = 'main';
+            document.getElementById('edit-food-area').value = '';
+            document.getElementById('edit-food-name').value = '';
+            document.getElementById('edit-food-price').value = '';
+            document.getElementById('edit-food-desc').value = '';
+            document.getElementById('food-modal').classList.remove('hidden');
+        }
+        function openEditFoodModal(id) {
+            const f = foodData.find(item => item.id === id);
+            if (!f) return;
+            document.getElementById('food-modal-title').textContent = '✎ 編輯美食資訊';
+            document.getElementById('edit-food-id').value = f.id;
+            document.getElementById('edit-food-cat').value = f.cat;
+            document.getElementById('edit-food-area').value = f.area;
+            document.getElementById('edit-food-name').value = f.name;
+            document.getElementById('edit-food-price').value = f.price;
+            document.getElementById('edit-food-desc').value = f.desc;
+            document.getElementById('food-modal').classList.remove('hidden');
+        }
+        function closeFoodModal() { document.getElementById('food-modal').classList.add('hidden'); }
+        function saveFoodForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-food-id').value;
+            const obj = {
+                id: id || `cm-food-${Date.now()}`,
+                cat: document.getElementById('edit-food-cat').value,
+                area: document.getElementById('edit-food-area').value.trim() || '清邁',
+                name: document.getElementById('edit-food-name').value.trim(),
+                price: document.getElementById('edit-food-price').value.trim() || '฿80',
+                desc: document.getElementById('edit-food-desc').value.trim()
+            };
+            if (id) {
+                const idx = foodData.findIndex(item => item.id === id);
+                if (idx !== -1) foodData[idx] = obj;
+            } else {
+                foodData.unshift(obj);
+            }
+            localStorage.setItem('chiangmai2027_v2_foods', JSON.stringify(foodData));
+            renderFoodGrid();
+            closeFoodModal();
+            showToast('已儲存美食清單 🍽️');
+        }
+        function confirmDeleteFood(id) {
+            openConfirmModal('確定刪除這道美食嗎？', '', () => {
+                foodData = foodData.filter(f => f.id !== id);
+                triedFoods = triedFoods.filter(f => f !== id);
+                localStorage.setItem('chiangmai2027_v2_foods', JSON.stringify(foodData));
+                localStorage.setItem('chiangmai2027_v2_triedFoods', JSON.stringify(triedFoods));
+                renderFoodGrid();
+                showToast('已刪除該美食');
+            });
+        }
+
+        // ==================== 4. 泰文手指會話卡、即時翻譯、定位與打包清單 ====================
+        function speakThai(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('您的瀏覽器不支援語音朗讀功能', true);
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const cleanThai = text.replace(/\([^)]*\)/g, '').trim() || text;
+            const utter = new SpeechSynthesisUtterance(cleanThai);
+            utter.lang = 'th-TH';
+            utter.rate = 0.88;
+            window.speechSynthesis.speak(utter);
+            showToast('正在播放泰語發音 🔊');
+        }
+
+        function renderThaiPhrases() {
+            const grid = document.getElementById('thai-phrases-grid');
+            grid.innerHTML = thaiPhrases.map((p, idx) => `
+                <div class="bg-[#F6F9F7] border border-[#E2ECE6] rounded-2xl p-4 flex flex-col justify-between hover:border-[#2E9E5B] transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-1 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#E8F6EE] text-[#237E47] text-[11px] font-bold">${p.cat}</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="speakThai('${p.target.replace(/'/g, "\\'")}')" class="p-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#E8F6EE] text-[#2E9E5B] border border-[#E2ECE6] transition" title="泰語語音朗讀">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                                <button onclick="openEditPhraseModal(${idx})" class="p-1.5 rounded-xl hover:bg-[#EEF3F0] text-[#5F7367] hover:text-[#2E9E5B]" title="編輯">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="confirmDeletePhrase(${idx})" class="p-1.5 rounded-xl hover:bg-[#FEE2E2] text-[#5F7367] hover:text-[#DC2626]" title="刪除">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-xs font-bold text-[#5F7367] mb-1">${p.zh}</div>
+                        <div class="text-base font-black text-[#1E2D24] mb-1">${p.target}</div>
+                        ${p.pron ? `<div class="text-[11px] text-[#2E9E5B] font-medium mb-2">${p.pron}</div>` : ''}
+                    </div>
+                    <button onclick="openPhraseBigModal(${idx})" class="w-full py-2 rounded-xl btn-cm-secondary text-xs font-bold mt-2 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-expand"></i> 放大給店員看
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openPhraseBigModal(idx) {
+            const p = thaiPhrases[idx];
+            if (!p) return;
+            currentModalPhraseText = p.target;
+            document.getElementById('modal-category').textContent = p.cat;
+            document.getElementById('modal-zh').textContent = p.zh;
+            document.getElementById('modal-target').textContent = p.target;
+            document.getElementById('modal-pron').textContent = p.pron || '';
+            document.getElementById('phrase-big-modal').classList.remove('hidden');
+        }
+
+        function speakCurrentModalThai() {
+            speakThai(currentModalPhraseText);
+        }
+
+        function copyCurrentModalPhrase() {
+            if (currentModalPhraseText) copyText(currentModalPhraseText);
+        }
+
+        function openAddPhraseModal() {
+            document.getElementById('phrase-modal-title').textContent = '🗣️ 新增泰文會話卡';
+            document.getElementById('edit-phrase-idx').value = '';
+            document.getElementById('edit-phrase-cat').value = '日常會話';
+            document.getElementById('edit-phrase-zh').value = '';
+            document.getElementById('edit-phrase-target').value = '';
+            document.getElementById('edit-phrase-pron').value = '';
+            document.getElementById('phrase-modal').classList.remove('hidden');
+        }
+        function openEditPhraseModal(idx) {
+            const p = thaiPhrases[idx];
+            if (!p) return;
+            document.getElementById('phrase-modal-title').textContent = '✎ 編輯泰文會話卡';
+            document.getElementById('edit-phrase-idx').value = idx;
+            document.getElementById('edit-phrase-cat').value = p.cat;
+            document.getElementById('edit-phrase-zh').value = p.zh;
+            document.getElementById('edit-phrase-target').value = p.target;
+            document.getElementById('edit-phrase-pron').value = p.pron || '';
+            document.getElementById('phrase-modal').classList.remove('hidden');
+        }
+        function closePhraseModal() { document.getElementById('phrase-modal').classList.add('hidden'); }
+        function previewPhraseSpeech() {
+            const t = document.getElementById('edit-phrase-target').value.trim();
+            if (!t) {
+                showToast('請先輸入泰文句子喔！', true);
+                return;
+            }
+            speakThai(t);
+        }
+        function savePhraseForm(e) {
+            e.preventDefault();
+            const idxStr = document.getElementById('edit-phrase-idx').value;
+            const obj = {
+                cat: document.getElementById('edit-phrase-cat').value.trim() || '日常會話',
+                zh: document.getElementById('edit-phrase-zh').value.trim(),
+                target: document.getElementById('edit-phrase-target').value.trim(),
+                pron: document.getElementById('edit-phrase-pron').value.trim()
+            };
+            if (idxStr !== '') {
+                thaiPhrases[parseInt(idxStr, 10)] = obj;
+            } else {
+                thaiPhrases.unshift(obj);
+            }
+            localStorage.setItem('chiangmai2027_v2_phrases', JSON.stringify(thaiPhrases));
+            renderThaiPhrases();
+            closePhraseModal();
+            showToast('已儲存泰文會話卡 🗣️');
+        }
+        function confirmDeletePhrase(idx) {
+            openConfirmModal('確定刪除這張會話卡嗎？', '', () => {
+                thaiPhrases.splice(idx, 1);
+                localStorage.setItem('chiangmai2027_v2_phrases', JSON.stringify(thaiPhrases));
+                renderThaiPhrases();
+                showToast('已刪除會話卡');
+            });
+        }
+
+        // 即時語言翻譯 (繁中 ⇄ 泰文 / 英文)
+        let lastTranslatedText = '';
+        let lastTranslatedLang = 'th';
+
+        function updateTranslatePlaceholder() {
+            const dir = document.getElementById('trans-dir').value;
+            const input = document.getElementById('trans-input');
+            if (dir === 'zh-TW|th') input.placeholder = '輸入想翻譯的中文（例如：請不要加香菜、不要太辣、按摩力道輕一點）...';
+            else if (dir === 'th|zh-TW') input.placeholder = '輸入或貼上泰文...';
+            else input.placeholder = '輸入想翻譯成英文的中文句子...';
+        }
+
+        async function runLiveTranslate() {
+            const inputEl = document.getElementById('trans-input');
+            const outputEl = document.getElementById('trans-output');
+            const btn = document.getElementById('trans-btn');
+            const dir = document.getElementById('trans-dir').value;
+            const text = inputEl.value.trim();
+
+            if (!text) {
+                showToast('請先輸入要翻譯的文字喔！', true);
+                return;
+            }
+
+            const targetLang = dir.split('|')[1];
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 翻譯中...';
+            outputEl.textContent = '正在連線翻譯中...';
+
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(dir)}`);
+                const data = await res.json();
+                if (data && data.responseData && data.responseData.translatedText) {
+                    const translated = data.responseData.translatedText;
+                    lastTranslatedText = translated;
+                    lastTranslatedLang = targetLang;
+                    outputEl.textContent = translated;
+                    showToast('翻譯完成 🌿');
+                } else {
+                    throw new Error('Empty translation');
+                }
+            } catch (err) {
+                outputEl.innerHTML = `<span class="text-sm text-[#5F7367] font-bold">目前離線或無法連線翻譯服務，請點擊開啟 Google 翻譯：</span>
+                    <div class="mt-2">
+                        <a href="https://translate.google.com/?sl=${dir.split('|')[0]}&tl=${targetLang}&text=${encodeURIComponent(text)}&op=translate" target="_blank" class="inline-block px-3 py-1.5 rounded-xl btn-cm-primary text-xs font-bold">開啟 Google 翻譯</a>
+                    </div>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-language"></i> 立即翻譯';
+            }
+        }
+
+        function speakTranslatedResult() {
+            const textToSpeak = lastTranslatedLang === 'th' ? lastTranslatedText : document.getElementById('trans-input').value.trim();
+            if (!textToSpeak) {
+                showToast('目前沒有可朗讀的泰文內容', true);
+                return;
+            }
+            speakThai(textToSpeak);
+        }
+
+        function showTranslatedInModal() {
+            if (!lastTranslatedText) {
+                showToast('請先執行翻譯再放大顯示喔！', true);
+                return;
+            }
+            const origText = document.getElementById('trans-input').value.trim();
+            currentModalPhraseText = lastTranslatedText;
+            document.getElementById('modal-category').textContent = '即時翻譯大字卡';
+            document.getElementById('modal-zh').textContent = origText;
+            document.getElementById('modal-target').textContent = lastTranslatedText;
+            document.getElementById('modal-pron').textContent = '請直接向泰國店員或司機出示此畫面';
+            document.getElementById('phrase-big-modal').classList.remove('hidden');
+        }
+
+        function copyTranslatedResult() {
+            if (!lastTranslatedText) {
+                showToast('尚未產生翻譯結果', true);
+                return;
+            }
+            copyText(lastTranslatedText);
+        }
+
+        function searchNearbyFacility(keyword) {
+            const label = keyword.includes('Toilet') ? '公廁' : '藥局';
+            const openGoogleMap = (lat, lng) => {
+                const url = lat && lng
+                    ? `https://www.google.com/maps/search/${encodeURIComponent(keyword)}/@${lat},${lng},16z`
+                    : `https://www.google.com/maps/search/${encodeURIComponent('Chiang Mai ' + keyword)}`;
+                window.open(url, '_blank');
+            };
+            if ('geolocation' in navigator) {
+                showToast(`正在取得您目前位置並搜尋附近${label}... 📍`);
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => openGoogleMap(pos.coords.latitude, pos.coords.longitude),
+                    () => {
+                        showToast(`未取得定位權限，已為您開啟清邁${label}搜尋`);
+                        openGoogleMap(null, null);
+                    },
+                    { timeout: 5000 }
+                );
+            } else {
+                openGoogleMap(null, null);
+            }
+        }
+
+        // 行前打包清單
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            const doneCount = checklist.filter(i => i.done).length;
+            document.getElementById('checklist-progress').textContent = `完成 ${doneCount} / ${checklist.length}`;
+
+            container.innerHTML = checklist.map(item => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${item.done ? 'bg-[#E8F6EE]/70 border-[#BFE6CE]' : 'bg-[#F6F9F7] border-[#E2ECE6]'} transition">
+                    <label class="flex items-center gap-2.5 cursor-pointer flex-1 select-none">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="w-4 h-4 rounded accent-[#2E9E5B]">
+                        <span class="text-xs sm:text-sm font-bold ${item.done ? 'line-through text-[#5F7367]' : 'text-[#1E2D24]'}">${item.text}</span>
+                    </label>
+                    <button onclick="deleteChecklistItem('${item.id}')" class="text-[#5F7367] hover:text-[#DC2626] p-1">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleChecklistItem(id) {
+            const item = checklist.find(i => i.id === id);
+            if (item) item.done = !item.done;
+            localStorage.setItem('chiangmai2027_v2_checklist', JSON.stringify(checklist));
+            renderChecklist();
+        }
+
+        function addChecklistItem() {
+            const input = document.getElementById('new-check-item');
+            const text = input.value.trim();
+            if (!text) return;
+            checklist.push({ id: `cm-chk-${Date.now()}`, text, done: false });
+            localStorage.setItem('chiangmai2027_v2_checklist', JSON.stringify(checklist));
+            input.value = '';
+            renderChecklist();
+            showToast('已加入打包清單 🌿');
+        }
+
+        function deleteChecklistItem(id) {
+            checklist = checklist.filter(i => i.id !== id);
+            localStorage.setItem('chiangmai2027_v2_checklist', JSON.stringify(checklist));
+            renderChecklist();
+        }
+
+        // ==================== 5. 記帳與多人分帳功能 ====================
+        function saveMembersToStorage() {
+            localStorage.setItem('chiangmai2027_v2_members', JSON.stringify(tripMembers));
+        }
+
+        function addTripMember() {
+            const input = document.getElementById('new-member-input');
+            const name = input.value.trim();
+            if (!name) return;
+            if (tripMembers.includes(name)) {
+                showToast('這個旅伴名字已經存在囉！', true);
+                return;
+            }
+            tripMembers.push(name);
+            saveMembersToStorage();
+            input.value = '';
+            renderMembersAndSplitUI();
+            renderExpenses();
+            showToast(`已新增旅伴「${name}」👥`);
+        }
+
+        function removeTripMember(name) {
+            if (tripMembers.length <= 1) {
+                showToast('至少需要保留一位成員喔！', true);
+                return;
+            }
+            tripMembers = tripMembers.filter(m => m !== name);
+            saveMembersToStorage();
+            renderMembersAndSplitUI();
+            renderExpenses();
+            showToast(`已移除旅伴「${name}」`);
+        }
+
+        function renderMembersAndSplitUI() {
+            const tagsEl = document.getElementById('members-tags');
+            const payerSelect = document.getElementById('exp-payer');
+            const splitBox = document.getElementById('exp-split-checkboxes');
+            if (!tagsEl || !payerSelect || !splitBox) return;
+
+            tagsEl.innerHTML = tripMembers.map(m => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F6EE] text-[#237E47] border border-[#BFE6CE] text-xs font-bold">
+                    <i class="fa-solid fa-user text-[#2E9E5B] text-[10px]"></i> ${m}
+                    ${tripMembers.length > 1 ? `<button onclick="removeTripMember('${m.replace(/'/g, "\\'")}')" class="text-[#2E9E5B] hover:text-[#DC2626] ml-0.5"><i class="fa-solid fa-xmark"></i></button>` : ''}
+                </span>
+            `).join('');
+
+            const prevPayer = payerSelect.value;
+            payerSelect.innerHTML = tripMembers.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (tripMembers.includes(prevPayer)) payerSelect.value = prevPayer;
+
+            splitBox.innerHTML = tripMembers.map(m => `
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F6F9F7] border border-[#E2ECE6] text-xs font-bold text-[#1E2D24] cursor-pointer select-none hover:border-[#2E9E5B]">
+                    <input type="checkbox" name="split-member" value="${m}" checked class="rounded accent-[#2E9E5B]">
+                    <span>${m}</span>
+                </label>
+            `).join('');
+        }
+
+        function calculateSplitBalances() {
+            const paidMap = {};
+            const shareMap = {};
+            tripMembers.forEach(m => { paidMap[m] = 0; shareMap[m] = 0; });
+
+            expenses.forEach(exp => {
+                const payer = exp.payer && paidMap.hasOwnProperty(exp.payer) ? exp.payer : tripMembers[0];
+                const participants = Array.isArray(exp.splitBetween) && exp.splitBetween.length > 0
+                    ? exp.splitBetween.filter(p => shareMap.hasOwnProperty(p))
+                    : [...tripMembers];
+                const validSplit = participants.length > 0 ? participants : [...tripMembers];
+
+                paidMap[payer] += exp.amount;
+                const perPerson = exp.amount / validSplit.length;
+                validSplit.forEach(p => { shareMap[p] += perPerson; });
+            });
+
+            const balances = tripMembers.map(m => ({
+                name: m,
+                paid: Math.round(paidMap[m]),
+                share: Math.round(shareMap[m]),
+                net: Math.round(paidMap[m] - shareMap[m])
+            }));
+
+            const debtors = balances.filter(b => b.net < -1).map(b => ({ name: b.name, amount: -b.net })).sort((a, b) => b.amount - a.amount);
+            const creditors = balances.filter(b => b.net > 1).map(b => ({ name: b.name, amount: b.net })).sort((a, b) => b.amount - a.amount);
+            const transfers = [];
+
+            let i = 0, j = 0;
+            while (i < debtors.length && j < creditors.length) {
+                const transferAmt = Math.min(debtors[i].amount, creditors[j].amount);
+                if (transferAmt > 0) {
+                    transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: Math.round(transferAmt) });
+                }
+                debtors[i].amount -= transferAmt;
+                creditors[j].amount -= transferAmt;
+                if (debtors[i].amount <= 1) i++;
+                if (creditors[j].amount <= 1) j++;
+            }
+
+            return { balances, transfers };
+        }
+
+        function copySettlementSummary() {
+            const { balances, transfers } = calculateSplitBalances();
+            let text = `🌿 清邁九日慢遊 (2027/01/16–01/24) 分帳結算表\n====================================\n`;
+            balances.forEach(b => {
+                const status = b.net >= 0 ? `應收回 ฿${b.net.toLocaleString()}` : `需補付 ฿${Math.abs(b.net).toLocaleString()}`;
+                text += `• ${b.name}：先墊付 ฿${b.paid.toLocaleString()} / 應分攤 ฿${b.share.toLocaleString()} (${status})\n`;
+            });
+            text += `\n🔄 結算轉帳建議：\n`;
+            if (transfers.length === 0) {
+                text += `目前帳目已完全平分結清！\n`;
+            } else {
+                transfers.forEach(t => {
+                    const twd = Math.round(t.amount * thbToTwdRate);
+                    text += `👉 ${t.from} 給 ${t.to}：฿${t.amount.toLocaleString()} (約 NT$${twd.toLocaleString()})\n`;
+                });
+            }
+            copyText(text.trim());
+            showToast('已複製分帳結算表，可直接貼到群組！📋');
+        }
+
+        function addExpense() {
+            const cat = document.getElementById('exp-cat').value;
+            const nameInput = document.getElementById('exp-name');
+            const amountInput = document.getElementById('exp-amount');
+            const payer = document.getElementById('exp-payer').value || tripMembers[0];
+            const checkedBoxes = Array.from(document.querySelectorAll('input[name="split-member"]:checked')).map(cb => cb.value);
+
+            const name = nameInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+
+            if (!name || isNaN(amount) || amount <= 0) {
+                showToast('請輸入正確的項目名稱與泰銖金額', true);
+                return;
+            }
+            if (checkedBoxes.length === 0) {
+                showToast('請至少勾選一位分帳對象喔！', true);
+                return;
+            }
+
+            expenses.unshift({
+                id: Date.now(),
+                cat,
+                name,
+                amount,
+                payer,
+                splitBetween: checkedBoxes
+            });
+            localStorage.setItem('chiangmai2027_v2_expenses', JSON.stringify(expenses));
+            nameInput.value = '';
+            amountInput.value = '';
+            renderExpenses();
+            showToast(`已記錄：${name} (฿${amount.toLocaleString()})`);
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(e => e.id !== id);
+            localStorage.setItem('chiangmai2027_v2_expenses', JSON.stringify(expenses));
+            renderExpenses();
+        }
+
+        function clearExpenses() {
+            openConfirmModal(
+                '確定要清空所有記帳紀錄嗎？',
+                '此操作會刪除目前的消費與分帳明細（旅伴名單會保留）。',
+                () => {
+                    expenses = [];
+                    localStorage.setItem('chiangmai2027_v2_expenses', JSON.stringify(expenses));
+                    renderExpenses();
+                    showToast('已清空所有記帳紀錄');
+                }
+            );
+        }
+
+        function renderExpenses() {
+            const totalTHB = expenses.reduce((sum, item) => sum + item.amount, 0);
+            const totalTWD = Math.round(totalTHB * thbToTwdRate);
+
+            document.getElementById('total-thb').textContent = `฿ ${Math.round(totalTHB).toLocaleString()}`;
+            document.getElementById('total-twd').textContent = `NT$ ${totalTWD.toLocaleString()}`;
+
+            const { balances, transfers } = calculateSplitBalances();
+            const balancesEl = document.getElementById('member-balances-list');
+            const transfersEl = document.getElementById('settlement-transfers-list');
+
+            if (balancesEl) {
+                balancesEl.innerHTML = balances.map(b => {
+                    const isPositive = b.net >= 0;
+                    return `
+                        <div class="p-3 rounded-2xl bg-[#F6F9F7] border border-[#E2ECE6] flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-black text-[#1E2D24]">${b.name}</div>
+                                <div class="text-[11px] text-[#5F7367]">墊付 ฿${b.paid.toLocaleString()}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs font-black ${isPositive ? 'text-[#2E9E5B]' : 'text-[#DC2626]'}">
+                                    ${isPositive ? `+฿${b.net.toLocaleString()}` : `-฿${Math.abs(b.net).toLocaleString()}`}
+                                </div>
+                                <div class="text-[10px] text-[#5F7367]">${isPositive ? '應收回' : '應補付'}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (transfersEl) {
+                if (transfers.length === 0) {
+                    transfersEl.innerHTML = `<div class="text-[#5F7367] py-2">目前帳目已平衡，無需轉帳 🌿</div>`;
+                } else {
+                    transfersEl.innerHTML = transfers.map(t => {
+                        const twd = Math.round(t.amount * thbToTwdRate);
+                        return `
+                            <div class="bg-[#FFFFFF] rounded-2xl p-2.5 border border-[#E2ECE6] flex items-center justify-between">
+                                <div class="font-bold text-[#1E2D24]">
+                                    <span class="text-[#DC2626]">${t.from}</span>
+                                    <i class="fa-solid fa-arrow-right text-[#5F7367] mx-1"></i>
+                                    <span class="text-[#2E9E5B]">${t.to}</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-black text-[#2E9E5B]">฿${t.amount.toLocaleString()}</div>
+                                    <div class="text-[10px] text-[#5F7367]">約 NT$${twd.toLocaleString()}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const list = document.getElementById('expense-list');
+            if (expenses.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-[#5F7367] text-sm">目前還沒有消費紀錄，快在上方記下第一筆泰北美食或戰利品吧！</div>`;
+                return;
+            }
+
+            list.innerHTML = expenses.map(exp => {
+                const twd = Math.round(exp.amount * thbToTwdRate);
+                const payer = exp.payer || tripMembers[0];
+                const splitList = Array.isArray(exp.splitBetween) && exp.splitBetween.length > 0 ? exp.splitBetween : tripMembers;
+                const perPerson = Math.round(exp.amount / splitList.length);
+
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#F6F9F7] border border-[#E2ECE6]">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-xs font-bold text-[#237E47] bg-[#E8F6EE] px-2.5 py-0.5 rounded-xl">${exp.cat}</span>
+                                <span class="font-bold text-[#1E2D24] text-sm">${exp.name}</span>
+                            </div>
+                            <div class="text-[11px] text-[#5F7367] flex flex-wrap items-center gap-2">
+                                <span><strong class="text-[#2E9E5B]">${payer}</strong> 先付</span>
+                                <span>·</span>
+                                <span>平分 (${splitList.join('、')})：每人 <strong>฿${perPerson.toLocaleString()}</strong></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 ml-auto">
+                            <div class="text-right">
+                                <div class="font-black text-[#1E2D24] text-sm">฿ ${exp.amount.toLocaleString()}</div>
+                                <div class="text-[11px] text-[#5F7367]">約 NT$ ${twd.toLocaleString()}</div>
+                            </div>
+                            <button onclick="deleteExpense(${exp.id})" class="text-[#5F7367] hover:text-[#DC2626] p-1 transition">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== 6. 全站 JSON 備份還原 & 離線單一 HTML 下載 ====================
+        function exportItineraryJSON() {
+            const fullBackup = {
+                version: 'chiangmai-2027-v2',
+                exportedAt: new Date().toISOString(),
+                overview: overviewData,
+                itinerary: itineraryData,
+                flights: flightsData,
+                hotels: hotelsData,
+                foods: foodData,
+                triedFoods: triedFoods,
+                phrases: thaiPhrases,
+                checklist: checklist,
+                gallery: galleryPhotos,
+                members: tripMembers,
+                expenses: expenses,
+                rate: thbToTwdRate
+            };
+            const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `chiangmai-2027-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('已匯出清邁全站備份檔 (.json) 📦');
+        }
+
+        function importItineraryJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.itinerary)) {
+                        if (parsed.overview) { overviewData = parsed.overview; localStorage.setItem('chiangmai2027_v2_overview', JSON.stringify(overviewData)); }
+                        itineraryData = parsed.itinerary; saveItineraryToStorage();
+                        if (Array.isArray(parsed.flights)) { flightsData = parsed.flights; localStorage.setItem('chiangmai2027_v2_flights', JSON.stringify(flightsData)); }
+                        if (Array.isArray(parsed.hotels)) { hotelsData = parsed.hotels; localStorage.setItem('chiangmai2027_v2_hotels', JSON.stringify(hotelsData)); }
+                        if (Array.isArray(parsed.foods)) { foodData = parsed.foods; localStorage.setItem('chiangmai2027_v2_foods', JSON.stringify(foodData)); }
+                        if (Array.isArray(parsed.triedFoods)) { triedFoods = parsed.triedFoods; localStorage.setItem('chiangmai2027_v2_triedFoods', JSON.stringify(triedFoods)); }
+                        if (Array.isArray(parsed.phrases)) { thaiPhrases = parsed.phrases; localStorage.setItem('chiangmai2027_v2_phrases', JSON.stringify(thaiPhrases)); }
+                        if (Array.isArray(parsed.checklist)) { checklist = parsed.checklist; localStorage.setItem('chiangmai2027_v2_checklist', JSON.stringify(checklist)); }
+                        if (Array.isArray(parsed.gallery)) { galleryPhotos = parsed.gallery; localStorage.setItem('chiangmai2027_v2_gallery', JSON.stringify(galleryPhotos)); }
+                        if (Array.isArray(parsed.members) && parsed.members.length > 0) { tripMembers = parsed.members; saveMembersToStorage(); }
+                        if (Array.isArray(parsed.expenses)) { expenses = parsed.expenses; localStorage.setItem('chiangmai2027_v2_expenses', JSON.stringify(expenses)); }
+                        if (parsed.rate) { thbToTwdRate = parsed.rate; localStorage.setItem('chiangmai2027_v2_rate', String(thbToTwdRate)); }
+
+                        renderOverview();
+                        selectDay(1);
+                        renderFlights();
+                        renderHotels();
+                        renderFoodGrid();
+                        renderThaiPhrases();
+                        renderChecklist();
+                        renderGallery();
+                        renderMembersAndSplitUI();
+                        renderExpenses();
+                        showToast('成功還原清邁全站手帳資料！🌿');
+                    } else {
+                        showToast('備份檔格式不正確，請確認檔案來源', true);
+                    }
+                } catch (err) {
+                    showToast('讀取備份檔失敗', true);
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadOfflineHTML() {
+            try {
+                const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'ChiangMai-2027-0116-0124.html';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('已下載離線版 HTML 網頁（包含目前所有修改與照片）📥');
+            } catch (e) {
+                showToast('下載失敗，請使用瀏覽器另存新檔', true);
+            }
+        }
+
+        // ==================== 頁面載入初始化 ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('rate-thb-twd').value = thbToTwdRate;
+            convertFromTHB();
+            renderOverview();
+            switchMainTab('itinerary');
+            renderDaySelector();
+            renderDayContent(currentDay);
+            renderFlights();
+            renderHotels();
+            renderFoodGrid();
+            renderThaiPhrases();
+            renderChecklist();
+            renderGallery();
+            renderMembersAndSplitUI();
+            renderExpenses();
+        });
+    </script>
+</body>
+</html>
