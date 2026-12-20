@@ -267,7 +267,7 @@ var DEFAULT_DAYS = [
     {t:"13:05 – 16:00",a:"星宇航空 JX751 TPE → CNX",type:"flight",d:"桃園機場 T2 → 清邁國際機場 CNX"},
     {t:"16:25",a:"清邁入境、領行李・機場接機到飯店",type:"transport",d:"清邁機場⇄飯店來回接送（凱訂，已訂購）",tag:"已訂購",m:gmap("Chiang Mai International Airport")},
     {t:"18:00",a:"清邁達利飯店 Check-in＋休息",type:"hotel",d:"Darley Hotel Chiangmai",m:gmap("Darley Hotel Chiangmai")},
-    {t:"19:00",a:"換錢 → Chiang Mai Night Bazaar 清邁夜市",type:"market",d:"先到「巫宗雄」換錢，再逛清邁夜市",m:gmap("Chiang Mai Night Bazaar")},
+    {t:"19:00",a:"換錢 → Chiang Mai Night Bazaar 清邁夜市",type:"market",d:"先到指定換錢所換錢，再逛清邁夜市",m:"https://maps.app.goo.gl/cDY9QgAJgV9zXmTBA?g_st=il"},
     {t:"21:00",a:"按摩",type:"massage",d:"第一晚先放鬆一下"},
     {t:"22:00",a:"回飯店",type:"hotel",d:""}
    ]},
@@ -320,18 +320,20 @@ var DEFAULT_DAYS = [
     {t:"09:30",a:"溫泉水煮蛋",type:"sight",d:""},
     {t:"10:30",a:"白廟 Wat Rong Khun",type:"sight",d:"清萊最熱門的打卡寺廟",m:"https://maps.app.goo.gl/QTHftgMgDfKX5gRC7"},
     {t:"11:30 – 13:00",a:"午餐",type:"food",d:""},
-    {t:"12:30",a:"巨型雨豆樹＆黏黏瀑布",type:"sight",d:""},
     {t:"13:30",a:"紅廟",type:"sight",d:""},
     {t:"14:30",a:"咖啡廳 Lalita",type:"food",d:""},
     {t:"16:00",a:"藍廟 Wat Rong Suea Ten",type:"sight",d:"",m:"https://maps.app.goo.gl/JJ5LKGwCDe7vz1yRA"},
     {t:"17:10",a:"出發回清邁",type:"transport",d:"18:30 回飯店或指定地點"},
     {t:"約 20:00",a:"到飯店",type:"hotel",d:""}
    ]},
- { d:"01/22", wk:"週五", en:"FRI", title:"自由活動日", icon:"🌿",
-   tip:"行程待排・可參考「資訊」頁的景點連結",
+ { d:"01/22", wk:"週五", en:"FRI", title:"自由行程・黏黏瀑布・巨型雨豆樹", icon:"🌿",
+   tip:"建議帶毛巾、替換衣物與防滑拖鞋",
    ev:[
-    {t:"10:00",a:"Chgo 飲料店",type:"food",d:"10:00 開門",m:gmap("Chgo Chiang Mai")},
-    {t:"全天",a:"自由安排",type:"free",d:"可參考「資訊」頁的景點連結：契迪隆寺、雙龍寺、古城咖啡廳，或再去按摩放鬆。"}
+    {t:"09:00 – 11:00",a:"自由行程",type:"free",d:"可安排 Chgo 飲料店（10:00 開門）或古城區散步咖啡廳",m:gmap("Chgo Chiang Mai")},
+    {t:"12:30",a:"接送車到達利飯店",type:"transport",d:"Darley Hotel Chiangmai 門口集合",m:gmap("Darley Hotel Chiangmai")},
+    {t:"13:00",a:"黏黏瀑布＆巨型雨豆樹",type:"sight",d:"",m:gmap("Bua Tong Waterfall Chiang Mai")},
+    {t:"17:30 – 18:30",a:"回到達利飯店",type:"hotel",d:"Darley Hotel Chiangmai 休息梳洗",m:gmap("Darley Hotel Chiangmai")},
+    {t:"19:00",a:"晚餐",type:"food",d:""}
    ]},
  { d:"01/23", wk:"週六", en:"SAT", title:"週六麵包市集・尼曼路", icon:"🥐",
    tip:"最後一晚・回飯店記得整理行李",
@@ -473,7 +475,7 @@ var EXP_CAT = {food:"🍜 餐飲",transport:"🚐 交通",ticket:"🎟️ 門票
 /* =========================================================
    狀態與儲存
    ========================================================= */
-var KEY = "chiangmai_2027_v5_";
+var KEY = "chiangmai_2027_v6_";
 var mem = {};
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function load(k,fb){ try{var v=localStorage.getItem(KEY+k); return v?JSON.parse(v):clone(fb);}catch(e){ return mem[k]!==undefined?mem[k]:clone(fb); } }
