@@ -267,7 +267,7 @@ var DEFAULT_DAYS = [
     {t:"13:05 – 16:00",a:"星宇航空 JX751 TPE → CNX",type:"flight",d:"桃園機場 T2 → 清邁國際機場 CNX"},
     {t:"16:25",a:"清邁入境、領行李・機場接機到飯店",type:"transport",d:"清邁機場⇄飯店來回接送（凱訂，已訂購）",tag:"已訂購",m:gmap("Chiang Mai International Airport")},
     {t:"18:00",a:"清邁達利飯店 Check-in＋休息",type:"hotel",d:"Darley Hotel Chiangmai",m:gmap("Darley Hotel Chiangmai")},
-    {t:"19:00",a:"換錢 → Chiang Mai Night Bazaar 清邁夜市",type:"market",d:"先到指定換錢所換錢，再逛清邁夜市",m:"https://maps.app.goo.gl/cDY9QgAJgV9zXmTBA?g_st=il"},
+    {t:"19:00",a:"換錢（Nakhonping Exchange / Mr. Pierre Money Exchange）→ Chiang Mai Night Bazaar 清邁夜市",type:"market",d:"Nakhonping Exchange：https://maps.app.goo.gl/cDY9QgAJgV9zXmTBA?g_st=il\nMr. Pierre Money Exchange：https://maps.app.goo.gl/WCFW5KcY9cuZj7DT9?g_st=il\n換完錢再逛清邁夜市",m:"https://maps.app.goo.gl/cDY9QgAJgV9zXmTBA?g_st=il"},
     {t:"21:00",a:"按摩",type:"massage",d:"第一晚先放鬆一下"},
     {t:"22:00",a:"回飯店",type:"hotel",d:""}
    ]},
@@ -286,8 +286,8 @@ var DEFAULT_DAYS = [
    ev:[
     {t:"08:00",a:"起床準備＋吃早餐",type:"food",d:""},
     {t:"09:00",a:"飯店門口接駁到大峽谷水上樂園",type:"transport",d:""},
-    {t:"10:00",a:"Grand Canyon Water Park 大峽谷水上樂園",type:"sight",d:"門票＋接駁：尚未訂購",tag:"尚未訂購",warn:true,m:gmap("Grand Canyon Water Park Chiang Mai")},
-    {t:"16:00",a:"回程接駁車回飯店",type:"transport",d:""},
+    {t:"10:00",a:"Grand Canyon Water Park 大峽谷水上樂園",type:"sight",d:"門票＋接駁（屏訂購，已訂購）\n門票及接送內含:\n1.保險\n2.救生衣\n3.飯店接送\n4.巨型漂浮水上樂園\n5.兒童區\n6.獨木舟\n7.巨型滑梯（15歲以上）\n8.滑索 1 圈（最大承重 100 公斤）\n9.漂浮彈跳床\n10.立式槳板/水上自行車/旋轉船\n11.水上船長\n12.從高處跳下（18 歲以上）",tag:"已訂購",warn:false,m:gmap("Grand Canyon Water Park Chiang Mai")},
+    {t:"16:00",a:"回程接駁車回飯店",type:"transport",d:"接駁回程時段：下午3:00 / 下午5:00 / 下午7:00"},
     {t:"17:00",a:"飯店休息、放衣物泳衣・17:00 出門",type:"hotel",d:""},
     {t:"18:00",a:"Hot Pot By Jay So หมูจุ่มเจ้โส 泰北陶鍋餐廳＋按摩",type:"food",d:"",m:gmap("Hot Pot By Jay So Chiang Mai")},
     {t:"22:00",a:"叫 Grab 回飯店（洗洗睡）",type:"transport",d:""}
@@ -389,7 +389,7 @@ var DEFAULT_BOOKINGS = [
   {id:"b3",item:"eSIM",owner:"—",status:"尚未訂購"},
   {id:"b4",item:"投保保險",owner:"—",status:"各自處理"},
   {id:"b5",item:"清邁機場⇄飯店來回接送車",owner:"凱訂",status:"已訂購"},
-  {id:"b6",item:"水上樂園門票＋接駁",owner:"—",status:"尚未訂購"},
+  {id:"b6",item:"水上樂園門票＋接駁",owner:"屏訂購",status:"已訂購"},
   {id:"b7",item:"夜間動物園門票＋接駁",owner:"君訂購",status:"已訂購"},
   {id:"b8",item:"清萊一日遊＋包車",owner:"君訂購",status:"已訂購"},
   {id:"b9",item:"機場快線（回程）",owner:"凱訂",status:"已訂購"}
@@ -475,7 +475,7 @@ var EXP_CAT = {food:"🍜 餐飲",transport:"🚐 交通",ticket:"🎟️ 門票
 /* =========================================================
    狀態與儲存
    ========================================================= */
-var KEY = "chiangmai_2027_v6_";
+var KEY = "chiangmai_2027_v10_";
 var mem = {};
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function load(k,fb){ try{var v=localStorage.getItem(KEY+k); return v?JSON.parse(v):clone(fb);}catch(e){ return mem[k]!==undefined?mem[k]:clone(fb); } }
