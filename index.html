@@ -400,7 +400,8 @@ var DEFAULT_PRESPLIT = [
   {id:"s2",payer:"君君",item:"清萊一日遊＋夜間動物園",total:8820,rows:[{who:"凱凱",amt:2205,paid:false,note:""},{who:"鈺屏",amt:2205,paid:false,note:""},{who:"湘婷",amt:2205,paid:false,note:""}]},
   {id:"s3",payer:"凱凱",item:"清邁機場＋飯店接駁",total:1543,rows:[{who:"君君",amt:514,paid:false,note:""},{who:"鈺屏",amt:514,paid:false,note:""},{who:"湘婷",amt:514,paid:false,note:""}]},
   {id:"s4",payer:"凱凱",item:"機場快線（回程）",total:1620,rows:[{who:"君君",amt:405,paid:false,note:""},{who:"鈺屏",amt:405,paid:false,note:""},{who:"湘婷",amt:405,paid:false,note:""}]},
-  {id:"s5",payer:"鈺屏",item:"機＋酒",total:49886,rows:[{who:"凱凱",amt:null,paid:false,note:""},{who:"君君",amt:null,paid:false,note:""},{who:"湘婷",amt:24943,paid:true,note:"轉帳"}]}
+  {id:"s5",payer:"鈺屏",item:"機＋酒",total:49886,rows:[{who:"凱凱",amt:null,paid:false,note:""},{who:"君君",amt:null,paid:false,note:""},{who:"湘婷",amt:24943,paid:true,note:"轉帳"}]},
+  {id:"s6",payer:"鈺屏",item:"清邁大峽谷水上樂園",total:5003,rows:[{who:"君君",amt:1251,paid:false,note:"使用Kkay訂購"},{who:"凱凱",amt:1251,paid:false,note:"使用Kkay訂購"},{who:"湘婷",amt:1251,paid:false,note:"使用Kkay訂購"}]}
 ];
 
 var DEFAULT_QA = [
@@ -475,7 +476,7 @@ var EXP_CAT = {food:"🍜 餐飲",transport:"🚐 交通",ticket:"🎟️ 門票
 /* =========================================================
    狀態與儲存
    ========================================================= */
-var KEY = "chiangmai_2027_v10_";
+var KEY = "chiangmai_2027_v11_";
 var mem = {};
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function load(k,fb){ try{var v=localStorage.getItem(KEY+k); return v?JSON.parse(v):clone(fb);}catch(e){ return mem[k]!==undefined?mem[k]:clone(fb); } }
